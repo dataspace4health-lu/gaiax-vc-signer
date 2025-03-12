@@ -37,4 +37,4 @@ deploy-on-lab:
     - apt update && apt install -y curl
     - curl https://raw.githubusercontent.com/helm/helm/main/scripts/get-helm-3 | bash
   script:
-    - helm upgrade --install -n "$CI_COMMIT_REF_SLUG" --create-namespace vc-jwt-io ./helm --set "ingress.enabled=true,backend.image.tag=$CI_COMMIT_REF_SLUG-backend,frontend.image.tag=$CI_COMMIT_REF_SLUG-frontend,backend.image.repository=$CI_REGISTRY_IMAGE,frontend.image.repository=$CI_REGISTRY_IMAGE,ingress.hosts[0].paths[0].pathType=Prefix" --kubeconfig "$GXDCH_KUBECONFIG"
+    - helm upgrade --install -n "$CI_COMMIT_REF_SLUG" --create-namespace vc-jwt-io ./helm --set "ingress.enabled=true,ingress.hosts[0].host=vc-jwt.io,ingress.hosts[0].path=/,backend.image.tag=$CI_COMMIT_REF_SLUG-backend,frontend.image.tag=$CI_COMMIT_REF_SLUG-frontend,backend.image.repository=$CI_REGISTRY_IMAGE,frontend.image.repository=$CI_REGISTRY_IMAGE" --kubeconfig "$GXDCH_KUBECONFIG"
