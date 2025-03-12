@@ -1,0 +1,40 @@
+variables:
+  DOCKER_HOST: tcp://docker:2375
+  DOCKER_TLS_CERTDIR: ""
+  DOCKER_DRIVER: overlay2
+stages:
+  - build
+  - deploy
+
+build:
+  image: docker
+  services:
+    - name: docker:dind
+      command: [ "--insecure-registry=gitlab-ci-local-registry:5000" ] # only used for local development with gitlab-ci-local
+  stage: build
+  cache: []
+  rules:
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH && $CI_COMMIT_MESSAGE =~ /^chore\(release\):/
+      when: never
+    - if: $CI_COMMIT_BRANCH
+  before_script:
+    - if [ "$GITLAB_CI" == true ]; then echo "$CI_REGISTRY_PASSWORD" | docker login $CI_REGISTRY -u $CI_REGISTRY_USER --password-stdin; fi
+  script:
+    - docker build --pull -t $CI_REGISTRY_IMAGE:$CI_COMMIT_REF_SLUG-frontend -f frontend/Dockerfile ./frontend
+    - docker build --pull -t $CI_REGISTRY_IMAGE:$CI_COMMIT_REF_SLUG-backend -f backend/Dockerfile ./backend
+    - docker push $CI_REGISTRY_IMAGE:$CI_COMMIT_REF_SLUG-frontend
+    - docker push $CI_REGISTRY_IMAGE:$CI_COMMIT_REF_SLUG-backend
+
+deploy-on-lab:
+  image: ubuntu
+  stage: deploy
+  cache: []
+  rules:
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH && $CI_COMMIT_MESSAGE =~ /^chore\(release\):/
+      when: never
+    - if: $CI_COMMIT_BRANCH
+  before_script:
+    - apt update && apt install -y curl
+    - curl https://raw.githubusercontent.com/helm/helm/main/scripts/get-helm-3 | bash
+  script:
+    - helm upgrade --install -n "$CI_COMMIT_REF_SLUG" --create-namespace vc-jwt-io ./helm --set "ingress.hosts[0].host=vc-jwt.io,ingress.hosts[0].paths[0].path=/,backend.image.tag=$CI_COMMIT_REF_SLUG-backend,frontend.image.tag=$CI_COMMIT_REF_SLUG-frontend,backend.image.repository=$CI_REGISTRY_IMAGE,frontend.image.repository=$CI_REGISTRY_IMAGE,ingress.hosts[0].paths[0].pathType=Prefix" --kubeconfig "$GXDCH_KUBECONFIG"

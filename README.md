@@ -67,6 +67,17 @@ npm run start:dev
 
 You can now use your very one Verifiable Credential Playground at: [http://localhost:3000/playground](http://localhost:3000/playground).
 
+### Run the CI locally
+
+Please use gitlab-ci-local to be able to test the CI locally.
+
+On top, please deploy a local registry to allow gitlab-ci-local to run all the registry work locally as well
+
+```shell
+docker network create gitlab-ci-local-registry
+docker run -d -p 127.0.0.1:5000:5000 --network gitlab-ci-local-registry --name gitlab-ci-local-registry registry:2
+```
+
 ## Customizing
 
 Each main component has environment variables that allow you to customize your playground.
