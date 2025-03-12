@@ -131,3 +131,16 @@ spec:
       tolerations:
         {{- toYaml . | nindent 8 }}
       {{- end }}
+---
+{{- if .Values.useLetsEncryptCertificate -}}
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: verifiable-credential-playground-volume-claim
+spec:
+  accessModes:
+    - ReadWriteOnce
+  resources:
+    requests:
+      storage: 1Go
+{{- end -}}
