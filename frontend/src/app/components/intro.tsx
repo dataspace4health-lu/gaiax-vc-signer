@@ -26,6 +26,9 @@ export default function Intro() {
           </Anchor>
           &nbsp;endpoint.
         </Text>
+        <Text mt="md" ta="center">
+          A debug mode to decode a Signed Verifiable Presentation into an Array of Verifiable Credentials is available.
+        </Text>
       </Paper>
     </>
   )
