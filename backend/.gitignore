@@ -38,4 +38,4 @@ certificate.pem
 private-key.pem
 public-key.pem
 
-.env
+.env*
