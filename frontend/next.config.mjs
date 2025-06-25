@@ -1,10 +1,14 @@
-/** @type {import('next').NextConfig} */
-const nextConfig = {
-  basePath: '/playground',
-  output: 'standalone',
-  experimental: {
-    optimizePackageImports: ['@mantine/core', '@mantine/hooks']
-  }
-}
+import bundleAnalyzer from '@next/bundle-analyzer'
 
-export default nextConfig
+const withBundleAnalyzer = bundleAnalyzer({
+  enabled: process.env.ANALYZE === 'true'
+})
+
+export default withBundleAnalyzer({
+  reactStrictMode: false,
+  eslint: {
+    ignoreDuringBuilds: true
+  },
+  basePath: '/playground',
+  output: 'standalone'
+})

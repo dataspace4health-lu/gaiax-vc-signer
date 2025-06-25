@@ -1,6 +1,6 @@
 variables:
   DOCKER_HOST: tcp://docker:2375
-  DOCKER_TLS_CERTDIR: ""
+  DOCKER_TLS_CERTDIR: ''
   DOCKER_DRIVER: overlay2
 stages:
   - build
@@ -10,7 +10,7 @@ build:
   image: docker
   services:
     - name: docker:dind
-      command: [ "--insecure-registry=gitlab-ci-local-registry:5000" ] # only used for local development with gitlab-ci-local
+      command: ['--insecure-registry=gitlab-ci-local-registry:5000'] # only used for local development with gitlab-ci-local
   stage: build
   cache: []
   rules:
@@ -32,7 +32,7 @@ deploy-on-lab:
   rules:
     - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH && $CI_COMMIT_MESSAGE =~ /^chore\(release\):/
       when: never
-    - if: $CI_COMMIT_BRANCH
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
   before_script:
     - apt update && apt install -y curl
     - curl https://raw.githubusercontent.com/helm/helm/main/scripts/get-helm-3 | bash
