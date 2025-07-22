@@ -1,10 +1,11 @@
-import React, { FC, useState } from 'react'
+import React, { FC, useState, useEffect, useCallback } from 'react'
 import { useRouter } from 'next/navigation'
 
-import { IconSparkles, IconX } from '@tabler/icons-react'
+import { IconSparkles, IconX,IconArrowDownDashed, IconArrowUpDashed } from '@tabler/icons-react'
 import { Box, Button, Grid, Group, CopyButton, Paper, Title, Notification } from '@mantine/core'
 import { useForm } from '@mantine/form'
 import { useDisclosure } from '@mantine/hooks'
+import styles from './style/SignVcToEvc.module.css'
 
 import { useGlobalState } from '@/app/_context/GlobalStateProvider'
 
@@ -29,6 +30,8 @@ const VcVerifierComponent: FC = () => {
   const [verifiedResult, setVerifiedResult] = useState<string>()
   const [error, setError] = useState<string>()
   const [visibleCredentialsThreshold, setVisibleCredentialsThreshold] = useState(baseVisibleCredentialsThreshold)
+  const [showScrollButton, setShowScrollButton] = useState(false)
+  const [isScrollToTop, setIsScrollToTop] = useState(false)
 
   const [importVcJwtOpened, { open: openImportVcJwt, close: closeImportVcJwt }] = useDisclosure(false)
   const [importVcArrayOpened, { open: openImportVcArray, close: closeImportVcArray }] = useDisclosure(false)
@@ -45,24 +48,31 @@ const VcVerifierComponent: FC = () => {
     }
   })
 
-  const handleFormReset = () => {
+  const handleFormReset = useCallback(() => {
     form.reset()
     form.removeListItem('credentials', 0)
     setVisibleCredentialsThreshold(baseVisibleCredentialsThreshold)
     setVerifiedResult(undefined)
     setError(undefined)
-  }
+  }, [form])
 
-  const onUseLoireExample = async () => {
+  const onUseLoireExample = useCallback(() => {
     handleFormReset()
 
     loireCredentialsExample.forEach((credential) => {
-      form.insertListItem('credentials', {
+      form.insertListItem('credentials', {  
         id: Math.floor(Math.random() * 500).toString(),
         data: JSON.stringify(credential, null, 2)
       })
     })
-  }
+  }, [handleFormReset, form])
+
+  useEffect(() => {
+    if (window.location.hash === '#gaia-x-compliance-exemple') {
+      onUseLoireExample()
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [])
 
   const onSubmitForm = async (values: FormDto) => {
     setError(undefined)
@@ -88,6 +98,41 @@ const VcVerifierComponent: FC = () => {
 
   const updateVisibleCredentialsThreshold = (n: number) => setVisibleCredentialsThreshold(n)
 
+  const handleScroll = useCallback(() => {
+    const scrollTop = window.scrollY
+    const windowHeight = window.innerHeight
+    const documentHeight = document.documentElement.scrollHeight
+
+
+    if (scrollTop > 200) {
+      setShowScrollButton(true)
+    } else {
+      setShowScrollButton(false)
+    }
+
+    // Toggle button functionality based on scroll position (80% of the page)
+    if (scrollTop + windowHeight >= documentHeight * 0.8) {
+      setIsScrollToTop(true) // Change to "Scroll to Top"
+    } else {
+      setIsScrollToTop(false) // Change to "Scroll to Bottom"
+    }
+  }, [])
+
+  useEffect(() => {
+    window.addEventListener('scroll', handleScroll)
+    return () => {
+      window.removeEventListener('scroll', handleScroll)
+    }
+  }, [handleScroll])
+
+  const scrollToTop = () => {
+    window.scrollTo({ top: 0, behavior: 'smooth' })
+  }
+
+  const scrollToBottom = () => {
+    window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' })
+  }
+
   return (
     <>
       <VcJwtImportModal opened={importVcJwtOpened} onClose={closeImportVcJwt} resetForm={handleFormReset} form={form} />
@@ -97,6 +142,18 @@ const VcVerifierComponent: FC = () => {
         resetForm={handleFormReset}
         form={form}
       />
+
+      {showScrollButton && (
+        <Button
+          className={styles.scrollButton}
+          variant="light"
+          onClick={isScrollToTop ? scrollToTop : scrollToBottom}
+        >
+          {
+            isScrollToTop ? <IconArrowUpDashed size={18} />: <IconArrowDownDashed size={18} />
+          }
+        </Button>
+      )}
 
       <Grid>
         <Grid.Col span={{ base: 12, lg: 6 }}>

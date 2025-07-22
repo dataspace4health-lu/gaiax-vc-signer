@@ -3,24 +3,25 @@
 import React, { FC, useState, useEffect } from 'react'
 
 import { Box, Button, Grid, Group, JsonInput, Notification, Paper, Textarea, Title } from '@mantine/core'
-import { IconX } from '@tabler/icons-react'
+import { IconSparkles, IconX } from '@tabler/icons-react'
 
 import { useGlobalState } from '@/app/_context/GlobalStateProvider'
-
+import signedVPExemple from '@/utils/signed-VP-Exemple'
 import { decode } from '@/utils/services'
 
 const DecoderComponent: FC = () => {
   const { globalState, updateGlobalState } = useGlobalState()
 
   const [jwtValue, setJwtValue] = useState<string>('')
+  const [vpExempleValue, setVPExempleValue] = useState<string>('')
+  const [decoderAreaValue, setDecoderAreaValue] = useState<boolean>(true)
   const [error, setError] = useState<string>()
   const [vcArray, setVcArray] = useState<JSON[]>([])
 
-  const onDecode = async () => {
+  const onDecode = async (value:string) => {
     setError(undefined)
-
     try {
-      const result = await decode(jwtValue)
+      const result = await decode(value)
       setVcArray(result)
     } catch (error) {
       setError(typeof error === 'string' ? error : 'Something went wrong, please check and try again')
@@ -28,8 +29,24 @@ const DecoderComponent: FC = () => {
     }
   }
 
+const onDisplaySignedVPExample = () => {
+  setError(undefined)
+  setDecoderAreaValue(false)
+  try {
+    setVPExempleValue(signedVPExemple)
+  } catch (error) {
+    setError(typeof error === 'string' ? error : 'Something went wrong, please check and try again')
+    setVcArray([])
+  }
+}
+const onDisplayDecoderArea= () => {
+  setError(undefined)
+  setDecoderAreaValue(true)
+
+}
+
   useEffect(() => {
-    if (!!globalState.jwtToDecode) {
+    if (globalState.jwtToDecode) {
       setError(undefined)
       setVcArray([])
 
@@ -37,7 +54,7 @@ const DecoderComponent: FC = () => {
 
       updateGlobalState({ jwtToDecode: null })
     }
-  }, [globalState])
+  }, [globalState, jwtValue, updateGlobalState])
 
   return (
     <Grid>
@@ -46,14 +63,46 @@ const DecoderComponent: FC = () => {
           <Title order={3} ta="center" mb="lg">
             VP JWT Decoder
           </Title>
-
-          <Textarea rows={25} w="100%" value={jwtValue} onChange={(ev) => setJwtValue(ev.target.value)} />
-
-          <Group mt="lg" justify="right">
-            <Button onClick={onDecode} disabled={jwtValue === ''} variant="light">
-              Decode
+          <Group justify="center" mb="md">
+            <Button variant="light" h="50px" onClick={onDisplayDecoderArea}>
+              <IconSparkles size={18} />
+              &nbsp; Decode a VP to JWT 
+            </Button>
+            <Button variant="light" h="50px" onClick={onDisplaySignedVPExample}>
+              <IconSparkles size={18} />
+              &nbsp; Signed verifiable presentation
             </Button>
           </Group>
+
+          {decoderAreaValue && (
+            <div>
+              <Textarea rows={25} w="100%" value={jwtValue} onChange={(ev) => setJwtValue(ev.target.value)} />
+
+              <Group mt="lg" justify="right">
+                <Button onClick={() => onDecode(jwtValue)} disabled={jwtValue === ''} variant="light">
+                  Decode
+                </Button>
+              </Group>
+            </div>
+          )}
+
+          {!decoderAreaValue && (
+            <div>
+              <Textarea rows={25} w="100%" defaultValue={vpExempleValue} readOnly />
+              <Group mt="lg" justify="right">
+              <Button
+                  onClick={() => navigator.clipboard.writeText(vpExempleValue)}
+                  variant="light"
+                >
+                  Copy to Clipboard
+                </Button>
+                <Button onClick={() => onDecode(vpExempleValue)} disabled={vpExempleValue === ''} variant="light">
+                  Decode
+                </Button>
+              </Group>
+            </div>
+          )}
+
         </Paper>
       </Grid.Col>
 

@@ -20,7 +20,6 @@ import EditableCredentialsListComponent, {
 
 import { defaultCredential, validityUnits, TabIds } from '@/utils/data'
 import { buildVcJwt } from '@/utils/services'
-import loireCredentialsExample from '@/utils/loireExample.json'
 
 interface FormDto {
   neverExpires?: boolean
@@ -63,16 +62,6 @@ const VcGeneratorComponent: FC = () => {
     setError(undefined)
   }
 
-  const onUseLoireExample = async () => {
-    handleFormReset()
-
-    loireCredentialsExample.forEach((credential) => {
-      form.insertListItem('credentials', {
-        id: Math.floor(Math.random() * 500).toString(),
-        data: JSON.stringify(credential, null, 2)
-      })
-    })
-  }
 
   const getValidityParam = (values: FormDto): string => {
     if (values.validity === Validity.OVERRIDE) {
@@ -133,7 +122,7 @@ const VcGeneratorComponent: FC = () => {
                 Verifiable Credential and Verifiable Presentation JWT Generator
               </Title>
 
-              <Group justify="space-around" mb="md">
+              <Group justify="center" mb="md">
                 <Button variant="light" h="50px" onClick={openImportVcJwt}>
                   <IconSparkles size={18} />
                   &nbsp; Import from VC-JWT
@@ -142,11 +131,6 @@ const VcGeneratorComponent: FC = () => {
                 <Button variant="light" h="50px" onClick={openImportVcArray}>
                   <IconSparkles size={18} />
                   &nbsp; Import VC array
-                </Button>
-
-                <Button variant="light" h="50px" onClick={onUseLoireExample}>
-                  <IconSparkles size={18} />
-                  &nbsp; Use Gaia-X Compliance Example
                 </Button>
               </Group>
 

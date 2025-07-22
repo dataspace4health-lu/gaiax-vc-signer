@@ -1,0 +1,6 @@
+.scrollButton {
+  position: fixed;
+  top: 20px;
+  left: 48%;
+  z-index: 1000;
+}

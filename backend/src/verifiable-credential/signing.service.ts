@@ -32,7 +32,7 @@ export class SigningService {
       document.validUntil = validUntil.toISO()
     } else {
       document.validUntil = DateTime.now()
-        .plus({ days: this.configService.get<number>('EXPIRATION_DAYS', 1) })
+        .plus({ days: this.configService.get<number>('EXPIRATION_DAYS', 90) })
         .toISO()
     }
 

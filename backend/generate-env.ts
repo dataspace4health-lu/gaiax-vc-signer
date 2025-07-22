@@ -22,7 +22,9 @@ PRIVATE_KEY="${privateKeyPem.trim()}"
 PRIVATE_KEY_ALGORITHM="ES256"
 PUBLIC_KEY="${publicKeyPem.trim()}"
 CERTIFICATE=""
-JWKS_KEY_NAME="X509-JWK2020"`
+JWKS_KEY_NAME="X509-JWK2020"
+EXPIRATION_DAYS="90"
+`
   )
 
   console.log('👉 Default environment file: ./env')
