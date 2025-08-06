@@ -1,10 +1,11 @@
-import React, { FC, useState } from 'react'
+import React, { FC, useCallback, useEffect, useState } from 'react'
 import { useRouter } from 'next/navigation'
 
 import { Box, Button, CopyButton, Grid, Group, Notification, Paper, Title } from '@mantine/core'
 import { useForm } from '@mantine/form'
-import { IconSparkles, IconX } from '@tabler/icons-react'
+import { IconArrowDownDashed, IconArrowUpDashed, IconSparkles, IconX } from '@tabler/icons-react'
 import { useDisclosure } from '@mantine/hooks'
+import styles from './style/SignVcToEvc.module.css'
 
 import { DateTime } from 'luxon'
 
@@ -36,6 +37,8 @@ const VcGeneratorComponent: FC = () => {
   const [vcJwt, setVcJwt] = useState<string>()
   const [error, setError] = useState<string>()
   const [visibleCredentialsThreshold, setVisibleCredentialsThreshold] = useState(baseVisibleCredentialsThreshold)
+  const [showScrollButton, setShowScrollButton] = useState(false)
+  const [isScrollToTop, setIsScrollToTop] = useState(false)
 
   const [importVcJwtOpened, { open: openImportVcJwt, close: closeImportVcJwt }] = useDisclosure(false)
   const [importVcArrayOpened, { open: openImportVcArray, close: closeImportVcArray }] = useDisclosure(false)
@@ -61,7 +64,6 @@ const VcGeneratorComponent: FC = () => {
     setVcJwt(undefined)
     setError(undefined)
   }
-
 
   const getValidityParam = (values: FormDto): string => {
     if (values.validity === Validity.OVERRIDE) {
@@ -104,6 +106,39 @@ const VcGeneratorComponent: FC = () => {
 
   const updateVisibleCredentialsThreshold = (n: number) => setVisibleCredentialsThreshold(n)
 
+  const handleScroll = useCallback(() => {
+    const scrollTop = window.scrollY
+    const windowHeight = window.innerHeight
+    const documentHeight = document.documentElement.scrollHeight
+
+    if (scrollTop > 200) {
+      setShowScrollButton(true)
+    } else {
+      setShowScrollButton(false)
+    }
+
+    if (scrollTop + windowHeight >= documentHeight * 0.8) {
+      setIsScrollToTop(true)
+    } else {
+      setIsScrollToTop(false)
+    }
+  }, [])
+
+  useEffect(() => {
+    window.addEventListener('scroll', handleScroll)
+    return () => {
+      window.removeEventListener('scroll', handleScroll)
+    }
+  }, [handleScroll])
+
+  const scrollToTop = () => {
+    window.scrollTo({ top: 0, behavior: 'smooth' })
+  }
+
+  const scrollToBottom = () => {
+    window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' })
+  }
+
   return (
     <>
       <VcJwtImportModal opened={importVcJwtOpened} onClose={closeImportVcJwt} resetForm={handleFormReset} form={form} />
@@ -113,6 +148,11 @@ const VcGeneratorComponent: FC = () => {
         resetForm={handleFormReset}
         form={form}
       />
+      {showScrollButton && (
+        <Button className={styles.scrollButton} variant="light" onClick={isScrollToTop ? scrollToTop : scrollToBottom}>
+          {isScrollToTop ? <IconArrowUpDashed size={18} /> : <IconArrowDownDashed size={18} />}
+        </Button>
+      )}
 
       <Grid>
         <Grid.Col span={{ base: 12, lg: 6 }}>
@@ -165,9 +205,7 @@ const VcGeneratorComponent: FC = () => {
 
             {vcJwt && (
               <Box mt="lg">
-                <JWT value={vcJwt} />
-
-                <Group mt="xl" justify="right">
+                 <Group mb="xl" justify="right">
                   <Button
                     component="a"
                     variant="light"
@@ -189,6 +227,8 @@ const VcGeneratorComponent: FC = () => {
                     Use in Decoder
                   </Button>
                 </Group>
+
+                <JWT value={vcJwt} />
               </Box>
             )}
           </Paper>

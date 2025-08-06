@@ -1,0 +1,472 @@
+[
+  {
+    "@context": [
+      "https://www.w3.org/ns/credentials/v2",
+      "https://w3id.org/gaia-x/development#"
+    ],
+    "type": [
+      "VerifiableCredential",
+      "gx:VatID"
+    ],
+    "id": "https://example.org/credentials/123",
+    "name": "VAT ID",
+    "description": "Value Added Tax Identifier",
+    "issuer": "did:web:registrationnumber.notary.lab.gaia-x.eu:v2",
+    "validFrom": "2025-08-04T18:13:58.835+00:00",
+    "validUntil": "2025-11-02T18:13:58.836+00:00",
+    "credentialSubject": {
+      "id": "https://example.org/subjects/123",
+      "type": "gx:VatID",
+      "gx:vatID": "BE0762747721",
+      "gx:countryCode": "BE"
+    },
+    "evidence": {
+      "gx:evidenceOf": "gx:VatID",
+      "gx:evidenceURL": "http://ec.europa.eu/taxation_customs/vies/services/checkVatService",
+      "gx:executionDate": "2025-08-04T18:13:58.835+00:00"
+    }
+  },
+  {
+    "@context": [
+      "https://www.w3.org/ns/credentials/v2",
+      "https://w3id.org/gaia-x/development#",
+      {
+        "ex": "http://example.org/"
+      }
+    ],
+    "@id": "ex:Address_816",
+    "type": [
+      "VerifiableCredential",
+      "gx:Address"
+    ],
+    "issuer": "did:web:example.org",
+    "validFrom": "2024-10-11T06:52:40.584772Z",
+    "credentialSubject": {
+      "@id": "ex:Address_816#cs",
+      "gx:countryName": "jcfjcOcZ",
+      "gx:countryCode": "BE"
+    }
+  },
+  {
+    "@context": [
+      "https://www.w3.org/ns/credentials/v2",
+      "https://w3id.org/gaia-x/development#",
+      {
+        "ex": "http://example.org/"
+      }
+    ],
+    "@id": "ex:LegalPerson_701",
+    "type": [
+      "VerifiableCredential",
+      "gx:LegalPerson"
+    ],
+    "issuer": "did:web:example.org",
+    "validFrom": "2024-10-11T06:52:40.584774Z",
+    "credentialSubject": {
+      "@id": "ex:LegalPerson_701#cs",
+      "gx:subOrganisationOf": {
+        "@id": "ex:LegalPerson_701#cs"
+      },
+      "gx:registrationNumber": {
+        "@id": "https://example.org/subjects/123"
+      },
+      "gx:headquartersAddress": {
+        "@id": "ex:Address_816#cs"
+      },
+      "gx:legalAddress": {
+        "@id": "ex:Address_816#cs"
+      },
+      "gx:parentOrganizationOf": {
+        "@id": "ex:LegalPerson_701#cs"
+      }
+    }
+  },
+  {
+    "@context": [
+      "https://www.w3.org/ns/credentials/v2",
+      "https://w3id.org/gaia-x/development#",
+      {
+        "ex": "http://example.org/"
+      }
+    ],
+    "@id": "ex:Datacenter_569",
+    "type": [
+      "VerifiableCredential",
+      "gx:Datacenter"
+    ],
+    "issuer": "did:web:example.org",
+    "validFrom": "2024-10-11T06:52:40.584809Z",
+    "credentialSubject": {
+      "@id": "ex:Datacenter_569#cs",
+      "gx:aggregationOfResources": {
+        "gx:address": {
+          "@id": "ex:Address_816#cs"
+        },
+        "@type": "gx:AvailabilityZone"
+      },
+      "gx:location": {
+        "@id": "ex:Address_816#cs"
+      },
+      "gx:ownedBy": {
+        "@id": "ex:LegalPerson_701#cs"
+      },
+      "gx:maintainedBy": {
+        "@id": "ex:LegalPerson_701#cs"
+      },
+      "gx:manufacturedBy": {
+        "@id": "ex:LegalPerson_701#cs"
+      }
+    }
+  },
+  {
+    "@context": [
+      "https://www.w3.org/ns/credentials/v2",
+      "https://w3id.org/gaia-x/development#",
+      {
+        "ex": "http://example.org/"
+      }
+    ],
+    "@id": "ex:CustomerDataProcessingTerms_320",
+    "type": [
+      "VerifiableCredential",
+      "gx:CustomerDataProcessingTerms"
+    ],
+    "issuer": "did:web:example.org",
+    "validFrom": "2024-10-11T06:52:40.584816Z",
+    "credentialSubject": {
+      "@id": "ex:CustomerDataProcessingTerms_320#cs",
+      "gx:mimeTypes": "audio/EVRCWB1",
+      "gx:url": {
+        "@value": "ipfs://myCID",
+        "@type": "xsd:anyURI"
+      },
+      "gx:involvedParties": {
+        "@id": "ex:LegalPerson_701#cs"
+      },
+      "gx:governingLawCountries": "SI"
+    }
+  },
+  {
+    "@context": [
+      "https://www.w3.org/ns/credentials/v2",
+      "https://w3id.org/gaia-x/development#",
+      {
+        "ex": "http://example.org/"
+      }
+    ],
+    "@id": "ex:DocumentChangeProcedures_983",
+    "type": [
+      "VerifiableCredential",
+      "gx:DocumentChangeProcedures"
+    ],
+    "issuer": "did:web:example.org",
+    "validFrom": "2024-10-11T06:52:40.584820Z",
+    "credentialSubject": {
+      "@id": "ex:DocumentChangeProcedures_983#cs",
+      "gx:involvedParties": {
+        "@id": "ex:LegalPerson_701#cs"
+      },
+      "gx:governingLawCountries": "MS",
+      "gx:mimeTypes": "application/oxps",
+      "gx:url": {
+        "@value": "ipfs://myCID",
+        "@type": "xsd:anyURI"
+      }
+    }
+  },
+  {
+    "@context": [
+      "https://www.w3.org/ns/credentials/v2",
+      "https://w3id.org/gaia-x/development#",
+      {
+        "ex": "http://example.org/"
+      }
+    ],
+    "@id": "ex:CustomerDataAccessTerms_32",
+    "type": [
+      "VerifiableCredential",
+      "gx:CustomerDataAccessTerms"
+    ],
+    "issuer": "did:web:example.org",
+    "validFrom": "2024-10-11T06:52:40.584822Z",
+    "credentialSubject": {
+      "@id": "ex:CustomerDataAccessTerms_32#cs",
+      "gx:governingLawCountries": "SN",
+      "gx:mimeTypes": "application/vnd.exstream-package",
+      "gx:url": {
+        "@value": "ipfs://myCID",
+        "@type": "xsd:anyURI"
+      },
+      "gx:involvedParties": {
+        "@id": "ex:LegalPerson_701#cs"
+      }
+    }
+  },
+  {
+    "@context": [
+      "https://www.w3.org/ns/credentials/v2",
+      "https://w3id.org/gaia-x/development#",
+      {
+        "ex": "http://example.org/"
+      }
+    ],
+    "@id": "ex:LegallyBindingAct_82",
+    "type": [
+      "VerifiableCredential",
+      "gx:LegallyBindingAct"
+    ],
+    "issuer": "did:web:example.org",
+    "validFrom": "2024-10-11T06:52:40.584825Z",
+    "credentialSubject": {
+      "@id": "ex:LegallyBindingAct_82#cs",
+      "gx:involvedParties": {
+        "@id": "ex:LegalPerson_701#cs"
+      },
+      "gx:url": {
+        "@value": "ipfs://myCID",
+        "@type": "xsd:anyURI"
+      },
+      "gx:mimeTypes": "application/vnd.antix.game-component",
+      "gx:governingLawCountries": "NR"
+    }
+  },
+  {
+    "@context": [
+      "https://www.w3.org/ns/credentials/v2",
+      "https://w3id.org/gaia-x/development#",
+      {
+        "ex": "http://example.org/"
+      }
+    ],
+    "@id": "ex:credentialIssuer",
+    "type": [
+      "VerifiableCredential",
+      "gx:Issuer"
+    ],
+    "issuer": "did:web:example.org",
+    "validFrom": "2024-10-11T06:52:40.584861Z",
+    "credentialSubject": {
+      "@id": "ex:credentialIssuer#cs",
+      "gx:gaiaxTermsAndConditions": "4bd7554097444c960292b4726c2efa1373485e8a5565d94d41195214c5e0ceb3"
+    }
+  },
+  {
+    "@context": [
+      "https://www.w3.org/ns/credentials/v2",
+      "https://w3id.org/gaia-x/development#",
+      {
+        "ex": "http://example.org/"
+      }
+    ],
+    "@id": "ex:test",
+    "type": [
+      "VerifiableCredential",
+      "gx:ServiceOffering"
+    ],
+    "issuer": "did:web:example.org",
+    "validFrom": "2024-10-11T06:52:40.584860Z",
+    "credentialSubject": {
+      "@id": "ex:test#cs",
+      "gx:providerContactInformation": {
+        "@type": "gx:ContactInformation",
+        "gx:url": {
+          "@value": "ipfs://myCID",
+          "@type": "xsd:anyURI"
+        }
+      },
+      "gx:servicePolicy": {
+        "@type": "gx:AccessUsagePolicy",
+        "gx:policyLanguage": "Rego",
+        "gx:policyDocument": "package example\n\ndefault allow = false\n\nallow {\n    input.user == alice\n    input.action == read\n}"
+      },
+      "gx:serviceOfferingTermsAndConditions": [
+        {
+          "type": "gx:TermsAndConditions",
+          "gx:url": {
+            "@type": "xsd:anyURI",
+            "@value": "https://docs.gaia-x.eu/policy-rules-committee/compliance-document/25.03/criteria_cloud_services/#P5.1.5"
+          },
+          "gx:hash": "a7af29ab64a2ab49daabd151c3143db8af0816fabcda12480fef4244aef20821"
+        }
+      ],
+      "gx:legalDocuments": [
+        {
+          "@id": "ex:CustomerDataProcessingTerms_320#cs"
+        },
+        {
+          "@id": "ex:DocumentChangeProcedures_983#cs"
+        },
+        {
+          "@id": "ex:CustomerDataAccessTerms_32#cs"
+        },
+        {
+          "@id": "ex:LegallyBindingAct_82#cs"
+        }
+      ],
+      "gx:dataAccountExport": {
+        "@type": "gx:DataAccountExport",
+        "gx:requestType": "supportCenter",
+        "gx:formatType": "application/srgs",
+        "gx:accessType": "physical"
+      },
+      "gx:aggregationOfResources": [
+        {
+          "@id": "ex:Datacenter_569#cs"
+        }
+      ],
+      "gx:providedBy": {
+        "@id": "ex:LegalPerson_701#cs"
+      }
+    }
+  },
+  {
+    "@context": [
+      "https://www.w3.org/ns/credentials/v2",
+      {
+        "cap": "https://w3id.org/eclipse-cap/v2.2.1/#",
+        "ex": "http://example.org/",
+        "gx": "https://w3id.org/gaia-x/development#",
+        "xsd": "http://www.w3.org/2001/XMLSchema#"
+      }
+    ],
+    "@id": "ex:certification_vc_34595cfa-67ca-4a2a-bd6b-4dcc91ac08cd",
+    "type": [
+      "VerifiableCredential",
+      "cap:Certification"
+    ],
+    "issuer": "did:web:certification.notary.lab.gaia-x.eu:main",
+    "validFrom": "2025-04-24T14:25:50.227+00:00",
+    "validUntil": "2025-11-02T18:11:22.790+00:00",
+    "credentialSubject": {
+      "@id": "ex:certification_vc_34595cfa-67ca-4a2a-bd6b-4dcc91ac08cd#cs",
+      "@type": "cap:Certification",
+      "cap:object": {
+        "@id": "ex:test#cs",
+        "@type": "cap:Object"
+      },
+      "cap:conformity_assessment_scheme": {
+        "@type": "cap:ConformityAssessmentScheme",
+        "cap:name": "EU_Cloud_CoC",
+        "cap:version": "3.2"
+      },
+      "cap:issuance_datetime": {
+        "@type": "xsd:dateTime",
+        "@value": "2025-03-23T16:24:28.143077"
+      },
+      "cap:valid_from_datetime": {
+        "@type": "xsd:dateTime",
+        "@value": "2025-05-23T16:24:28.143077"
+      },
+      "cap:valid_until_datetime": {
+        "@type": "xsd:dateTime",
+        "@value": "2025-12-23T16:24:28.143077"
+      },
+      "cap:issuer": {
+        "@type": [
+          "cap:ConformityAssessmentBody",
+          "gx:LegalPerson"
+        ],
+        "gx:registrationNumber": {
+          "@id": "https://cab.org/0ea5eaeb-ba1a-40cb-85b7-a0d456c2eb17lrn.json",
+          "type": "gx:VatID",
+          "gx:vatID": "FR67479076002",
+          "gx:countryCode": "FR"
+        },
+        "description": "AFNOR Certification CAB",
+        "gx:headquartersAddress": {
+          "type": "gx:Address",
+          "countryCode": "FR",
+          "countryName": "France"
+        },
+        "gx:legalAddress": {
+          "type": "gx:Address",
+          "countryCode": "FR",
+          "countryName": "France"
+        },
+        "name": "AFNOR_Certification"
+      }
+    },
+    "evidence": [
+      {
+        "@type": "Evidence",
+        "value": "https://cyber.gouv.fr/siteSs/default/files/decisions-qualifications/2023_2118_np.pdf",
+        "digestSRI": "sha256-9b860c2fe0bc4200cf2b94369c82f3806f6db093bd92c3f341fee5e676ff1a60"
+      }
+    ]
+  },
+  {
+    "@context": [
+      "https://www.w3.org/ns/credentials/v2",
+      {
+        "cap": "https://w3id.org/eclipse-cap/v2.2.1/#",
+        "ex": "http://example.org/",
+        "gx": "https://w3id.org/gaia-x/development#",
+        "xsd": "http://www.w3.org/2001/XMLSchema#"
+      }
+    ],
+    "@id": "ex:certification_vc_6760a262-7aee-4d49-bdc7-1717c66c5d26",
+    "type": [
+      "VerifiableCredential",
+      "cap:Certification"
+    ],
+    "issuer": "did:web:certification.notary.lab.gaia-x.eu:main",
+    "validFrom": "2025-04-24T14:25:50.227+00:00",
+    "validUntil": "2025-11-02T18:12:20.269+00:00",
+    "credentialSubject": {
+      "@id": "ex:certification_vc_6760a262-7aee-4d49-bdc7-1717c66c5d26#cs",
+      "@type": "cap:Certification",
+      "cap:object": {
+        "@id": "ex:test#cs",
+        "@type": "cap:Object"
+      },
+      "cap:conformity_assessment_scheme": {
+        "@type": "cap:ConformityAssessmentScheme",
+        "cap:name": "CNDCP",
+        "cap:version": "3.2"
+      },
+      "cap:issuance_datetime": {
+        "@type": "xsd:dateTime",
+        "@value": "2025-03-23T16:24:28.143077"
+      },
+      "cap:valid_from_datetime": {
+        "@type": "xsd:dateTime",
+        "@value": "2025-05-23T16:24:28.143077"
+      },
+      "cap:valid_until_datetime": {
+        "@type": "xsd:dateTime",
+        "@value": "2025-12-23T16:24:28.143077"
+      },
+      "cap:issuer": {
+        "@type": [
+          "cap:ConformityAssessmentBody",
+          "gx:LegalPerson"
+        ],
+        "gx:registrationNumber": {
+          "@id": "https://cab.org/057ecf32-8324-46c3-9ecf-d9e0389c7295lrn.json",
+          "type": "gx:VatID",
+          "gx:vatID": "FR67479076002",
+          "gx:countryCode": "FR"
+        },
+        "description": "AFNOR Certification CAB",
+        "gx:headquartersAddress": {
+          "type": "gx:Address",
+          "countryCode": "FR",
+          "countryName": "France"
+        },
+        "gx:legalAddress": {
+          "type": "gx:Address",
+          "countryCode": "FR",
+          "countryName": "France"
+        },
+        "name": "AFNOR_Certification"
+      }
+    },
+    "evidence": [
+      {
+        "@type": "Evidence",
+        "value": "https://cyber.gouv.fr/siteSs/default/files/decisions-qualifications/2023_2118_np.pdf",
+        "digestSRI": "sha256-9b860c2fe0bc4200cf2b94369c82f3806f6db093bd92c3f341fee5e676ff1a60"
+      }
+    ]
+  }
+]

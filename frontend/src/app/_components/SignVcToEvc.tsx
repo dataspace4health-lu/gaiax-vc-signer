@@ -1,8 +1,8 @@
 import React, { FC, useState, useEffect, useCallback } from 'react'
 import { useRouter } from 'next/navigation'
 
-import { IconSparkles, IconX,IconArrowDownDashed, IconArrowUpDashed } from '@tabler/icons-react'
-import { Box, Button, Grid, Group, CopyButton, Paper, Title, Notification } from '@mantine/core'
+import { IconSparkles, IconX, IconArrowDownDashed, IconArrowUpDashed } from '@tabler/icons-react'
+import { Box, Button, Grid, Group, CopyButton, Paper, Title, Notification, Select } from '@mantine/core'
 import { useForm } from '@mantine/form'
 import { useDisclosure } from '@mantine/hooks'
 import styles from './style/SignVcToEvc.module.css'
@@ -17,7 +17,9 @@ import EditableCredentialsListComponent, {
 
 import { defaultCredential, TabIds } from '@/utils/data'
 import { verifyVc } from '@/utils/services'
-import loireCredentialsExample from '@/utils/loireExample.json'
+import loireCredentialsExampleForLevel1 from '@/utils/loireExampleLevel1.json'
+import loireCredentialsExampleForLevel2 from '@/utils/loireExampleLevel2.json'
+import loireCredentialsExampleForLevel3 from '@/utils/loireExampleLevel3.json'
 
 interface FormDto {
   credentials: [{ id: string; data: string }]
@@ -26,6 +28,11 @@ interface FormDto {
 const VcVerifierComponent: FC = () => {
   const router = useRouter()
   const { updateGlobalState } = useGlobalState()
+
+  const UNSIGNED_VP_FOR_STANDARD_COMPLIANCE = 'Unsigned Standard Compliance Verifiable Presentation Example'
+  const UNSIGNED_VP_FOR_LEVEL_1 = 'Unsigned Level 1 Verifiable Presentation Example'
+  const UNSIGNED_VP_FOR_LEVEL_2 = 'Unsigned Level 2 Verifiable Presentation Example'
+  const UNSIGNED_VP_FOR_LEVEL_3 = 'Unsigned Level 3 Verifiable Presentation Example'
 
   const [verifiedResult, setVerifiedResult] = useState<string>()
   const [error, setError] = useState<string>()
@@ -56,11 +63,33 @@ const VcVerifierComponent: FC = () => {
     setError(undefined)
   }, [form])
 
-  const onUseLoireExample = useCallback(() => {
+  const onUseLoireExampleForLevel1 = useCallback(() => {
     handleFormReset()
 
-    loireCredentialsExample.forEach((credential) => {
-      form.insertListItem('credentials', {  
+    loireCredentialsExampleForLevel1.forEach((credential) => {
+      form.insertListItem('credentials', {
+        id: Math.floor(Math.random() * 500).toString(),
+        data: JSON.stringify(credential, null, 2)
+      })
+    })
+  }, [handleFormReset, form])
+
+  const onUseLoireExampleForLevel2 = useCallback(() => {
+    handleFormReset()
+
+    loireCredentialsExampleForLevel2.forEach((credential) => {
+      form.insertListItem('credentials', {
+        id: Math.floor(Math.random() * 500).toString(),
+        data: JSON.stringify(credential, null, 2)
+      })
+    })
+  }, [handleFormReset, form])
+
+  const onUseLoireExampleForLevel3 = useCallback(() => {
+    handleFormReset()
+
+    loireCredentialsExampleForLevel3.forEach((credential) => {
+      form.insertListItem('credentials', {
         id: Math.floor(Math.random() * 500).toString(),
         data: JSON.stringify(credential, null, 2)
       })
@@ -69,7 +98,7 @@ const VcVerifierComponent: FC = () => {
 
   useEffect(() => {
     if (window.location.hash === '#gaia-x-compliance-exemple') {
-      onUseLoireExample()
+      onUseLoireExampleForLevel1()
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
@@ -103,18 +132,16 @@ const VcVerifierComponent: FC = () => {
     const windowHeight = window.innerHeight
     const documentHeight = document.documentElement.scrollHeight
 
-
     if (scrollTop > 200) {
       setShowScrollButton(true)
     } else {
       setShowScrollButton(false)
     }
 
-    // Toggle button functionality based on scroll position (80% of the page)
     if (scrollTop + windowHeight >= documentHeight * 0.8) {
-      setIsScrollToTop(true) // Change to "Scroll to Top"
+      setIsScrollToTop(true)
     } else {
-      setIsScrollToTop(false) // Change to "Scroll to Bottom"
+      setIsScrollToTop(false)
     }
   }, [])
 
@@ -133,6 +160,29 @@ const VcVerifierComponent: FC = () => {
     window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' })
   }
 
+  const handleSelectChange = (value: string | null) => {
+    setError(undefined)
+    if (value === UNSIGNED_VP_FOR_LEVEL_1 || value === UNSIGNED_VP_FOR_STANDARD_COMPLIANCE) {
+      try {
+        onUseLoireExampleForLevel1()
+      } catch (error) {
+        setError(typeof error === 'string' ? error : 'Something went wrong, please check and try again')
+      }
+    } else if (value === UNSIGNED_VP_FOR_LEVEL_2) {
+      try {
+        onUseLoireExampleForLevel2()
+      } catch (error) {
+        setError(typeof error === 'string' ? error : 'Something went wrong, please check and try again')
+      }
+    } else if (value === UNSIGNED_VP_FOR_LEVEL_3) {
+      try {
+        onUseLoireExampleForLevel3()
+      } catch (error) {
+        setError(typeof error === 'string' ? error : 'Something went wrong, please check and try again')
+      }
+    }
+  }
+
   return (
     <>
       <VcJwtImportModal opened={importVcJwtOpened} onClose={closeImportVcJwt} resetForm={handleFormReset} form={form} />
@@ -144,14 +194,8 @@ const VcVerifierComponent: FC = () => {
       />
 
       {showScrollButton && (
-        <Button
-          className={styles.scrollButton}
-          variant="light"
-          onClick={isScrollToTop ? scrollToTop : scrollToBottom}
-        >
-          {
-            isScrollToTop ? <IconArrowUpDashed size={18} />: <IconArrowDownDashed size={18} />
-          }
+        <Button className={styles.scrollButton} variant="light" onClick={isScrollToTop ? scrollToTop : scrollToBottom}>
+          {isScrollToTop ? <IconArrowUpDashed size={18} /> : <IconArrowDownDashed size={18} />}
         </Button>
       )}
 
@@ -163,7 +207,7 @@ const VcVerifierComponent: FC = () => {
             </Title>
 
             <form onSubmit={form.onSubmit(onSubmitForm)}>
-              <Group justify="space-around" mb="md">
+              <Group justify="center" mb="md">
                 <Button variant="light" h="50px" onClick={openImportVcJwt}>
                   <IconSparkles size={18} />
                   &nbsp; Import from VC-JWT
@@ -174,10 +218,17 @@ const VcVerifierComponent: FC = () => {
                   &nbsp; Import VC array
                 </Button>
 
-                <Button variant="light" h="50px" onClick={onUseLoireExample}>
-                  <IconSparkles size={18} />
-                  &nbsp; Use Gaia-X Compliance Example
-                </Button>
+                <Select
+                  placeholder="Unsigned Verifiable Presentation Examples"
+                  data={[
+                    { value: UNSIGNED_VP_FOR_STANDARD_COMPLIANCE, label: UNSIGNED_VP_FOR_STANDARD_COMPLIANCE },
+                    { value: UNSIGNED_VP_FOR_LEVEL_1, label: UNSIGNED_VP_FOR_LEVEL_1 },
+                    { value: UNSIGNED_VP_FOR_LEVEL_2, label: UNSIGNED_VP_FOR_LEVEL_2 },
+                    { value: UNSIGNED_VP_FOR_LEVEL_3, label: UNSIGNED_VP_FOR_LEVEL_3 }
+                  ]}
+                  onChange={handleSelectChange}
+                  w="50%"
+                />
               </Group>
 
               <EditableCredentialsListComponent
@@ -209,10 +260,6 @@ const VcVerifierComponent: FC = () => {
 
             {verifiedResult && (
               <>
-                <Box mt="lg">
-                  <pre style={{ whiteSpace: 'pre-wrap', wordWrap: 'break-word' }}>{verifiedResult}</pre>
-                </Box>
-
                 <Group mt="xl" justify="right">
                   <CopyButton value={verifiedResult}>
                     {({ copied, copy }) => (
@@ -226,6 +273,9 @@ const VcVerifierComponent: FC = () => {
                     Use in VP Signer
                   </Button>
                 </Group>
+                <Box mt="lg">
+                  <pre style={{ whiteSpace: 'pre-wrap', wordWrap: 'break-word' }}>{verifiedResult}</pre>
+                </Box>
               </>
             )}
           </Paper>

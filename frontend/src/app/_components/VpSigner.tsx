@@ -1,12 +1,13 @@
 'use client'
 
-import React, { FC, useEffect, useState } from 'react'
+import React, { FC, useCallback, useEffect, useState } from 'react'
 import { useRouter } from 'next/navigation'
+import styles from './style/SignVcToEvc.module.css'
 
 import { Box, Button, Grid, Group, CopyButton, Paper, Title, Notification } from '@mantine/core'
 import { useForm } from '@mantine/form'
 import { useDisclosure } from '@mantine/hooks'
-import { IconSparkles, IconX } from '@tabler/icons-react'
+import { IconArrowDownDashed, IconArrowUpDashed, IconSparkles, IconX } from '@tabler/icons-react'
 
 import { useGlobalState } from '@/app/_context/GlobalStateProvider'
 
@@ -32,6 +33,8 @@ const VpGeneratorComponent: FC = () => {
   const [visibleCredentialsThreshold, setVisibleCredentialsThreshold] = useState(baseVisibleCredentialsThreshold)
 
   const [importVcArrayOpened, { open: openImportVcArray, close: closeImportVcArray }] = useDisclosure(false)
+  const [showScrollButton, setShowScrollButton] = useState(false)
+  const [isScrollToTop, setIsScrollToTop] = useState(false)
 
   useEffect(() => {
     if (globalState?.verifiedCredentials) {
@@ -95,6 +98,39 @@ const VpGeneratorComponent: FC = () => {
 
   const updateVisibleCredentialsThreshold = (n: number) => setVisibleCredentialsThreshold(n)
 
+  const handleScroll = useCallback(() => {
+    const scrollTop = window.scrollY
+    const windowHeight = window.innerHeight
+    const documentHeight = document.documentElement.scrollHeight
+
+    if (scrollTop > 200) {
+      setShowScrollButton(true)
+    } else {
+      setShowScrollButton(false)
+    }
+
+    if (scrollTop + windowHeight >= documentHeight * 0.8) {
+      setIsScrollToTop(true)
+    } else {
+      setIsScrollToTop(false)
+    }
+  }, [])
+
+  useEffect(() => {
+    window.addEventListener('scroll', handleScroll)
+    return () => {
+      window.removeEventListener('scroll', handleScroll)
+    }
+  }, [handleScroll])
+
+  const scrollToTop = () => {
+    window.scrollTo({ top: 0, behavior: 'smooth' })
+  }
+
+  const scrollToBottom = () => {
+    window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' })
+  }
+
   return (
     <>
       <VcArrayImportModal
@@ -105,6 +141,11 @@ const VpGeneratorComponent: FC = () => {
         form={form}
       />
 
+      {showScrollButton && (
+        <Button className={styles.scrollButton} variant="light" onClick={isScrollToTop ? scrollToTop : scrollToBottom}>
+          {isScrollToTop ? <IconArrowUpDashed size={18} /> : <IconArrowDownDashed size={18} />}
+        </Button>
+      )}
       <Grid>
         <Grid.Col span={{ base: 12, lg: 6 }}>
           <Paper shadow="xs" p="xl">
@@ -149,10 +190,6 @@ const VpGeneratorComponent: FC = () => {
 
             {generatedResult && (
               <>
-                <Box mt="lg">
-                  <JwtDisplayComponent value={generatedResult} />
-                </Box>
-
                 <Group mt="xl" justify="right">
                   <CopyButton value={generatedResult}>
                     {({ copied, copy }) => (
@@ -166,6 +203,9 @@ const VpGeneratorComponent: FC = () => {
                     Use in Decoder
                   </Button>
                 </Group>
+                <Box mt="lg">
+                  <JwtDisplayComponent value={generatedResult} />
+                </Box>
               </>
             )}
           </Paper>
