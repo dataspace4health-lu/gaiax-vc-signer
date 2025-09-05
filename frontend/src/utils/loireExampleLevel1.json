@@ -91,10 +91,9 @@
       "gx:involvedParties": {
         "@id": "ex:LegalPerson_712#cs"
       },
-      "gx:mimeTypes": "application/vnd.hsl",
       "gx:governingLawCountries": "KR",
       "gx:url": {
-        "@value": "ipfs://myCID",
+        "@value": "http://example.org/anyURL",
         "@type": "xsd:anyURI"
       }
     }
@@ -114,10 +113,9 @@
     "credentialSubject": {
       "@id": "ex:AssetsManagement_222#cs",
       "gx:url": {
-        "@value": "ipfs://myCID",
+        "@value": "http://example.org/anyURL",
         "@type": "xsd:anyURI"
       },
-      "gx:mimeTypes": "application/vnd.etsi.iptvprofile+xml",
       "gx:governingLawCountries": "JM",
       "gx:involvedParties": {
         "@id": "ex:LegalPerson_712#cs"
@@ -138,13 +136,12 @@
     "validFrom": "2025-01-13T14:25:50.228+00:00",
     "credentialSubject": {
       "@id": "ex:BusinessContinuityMeasures_646#cs",
-      "gx:mimeTypes": "multipart/x-mixed-replace",
       "gx:involvedParties": {
         "@id": "ex:LegalPerson_712#cs"
       },
       "gx:governingLawCountries": "ES",
       "gx:url": {
-        "@value": "ipfs://myCID",
+        "@value": "http://example.org/anyURL",
         "@type": "xsd:anyURI"
       }
     }
@@ -164,13 +161,12 @@
     "credentialSubject": {
       "@id": "ex:ChangeAndConfigurationManagement_562#cs",
       "gx:url": {
-        "@value": "ipfs://myCID",
+        "@value": "http://example.org/anyURL",
         "@type": "xsd:anyURI"
       },
       "gx:involvedParties": {
         "@id": "ex:LegalPerson_712#cs"
       },
-      "gx:mimeTypes": "application/vnd.eprints.data+xml",
       "gx:governingLawCountries": "UZ"
     }
   },
@@ -193,10 +189,9 @@
         "@id": "ex:LegalPerson_712#cs"
       },
       "gx:url": {
-        "@value": "ipfs://myCID",
+        "@value": "http://example.org/anyURL",
         "@type": "xsd:anyURI"
-      },
-      "gx:mimeTypes": "application/vnd.ms-ims"
+      }
     }
   },
   {
@@ -214,11 +209,10 @@
     "credentialSubject": {
       "@id": "ex:CopyrightAndIntellectualPropertyDocument_553#cs",
       "gx:url": {
-        "@value": "ipfs://myCID",
+        "@value": "http://example.org/anyURL",
         "@type": "xsd:anyURI"
       },
       "gx:governingLawCountries": "RS",
-      "gx:mimeTypes": "application/vnd.openxmlformats-officedocument.presentationml.slide+xml",
       "gx:involvedParties": {
         "@id": "ex:LegalPerson_712#cs"
       }
@@ -239,10 +233,9 @@
     "credentialSubject": {
       "@id": "ex:CustomerAuditingRights_452#cs",
       "gx:url": {
-        "@value": "ipfs://myCID",
+        "@value": "http://example.org/anyURL",
         "@type": "xsd:anyURI"
       },
-      "gx:mimeTypes": "application/vnd.openxmlformats-officedocument.presentationml.slideUpdateInfo+xml",
       "gx:involvedParties": {
         "@id": "ex:LegalPerson_712#cs"
       },
@@ -263,9 +256,8 @@
     "validFrom": "2025-01-13T14:25:50.229+00:00",
     "credentialSubject": {
       "@id": "ex:CustomerDataAccessTerms_903#cs",
-      "gx:mimeTypes": "application/vnd.fujifilm.fb.docuworks",
       "gx:url": {
-        "@value": "ipfs://myCID",
+        "@value": "http://example.org/anyURL",
         "@type": "xsd:anyURI"
       },
       "gx:governingLawCountries": "MA",
@@ -291,10 +283,9 @@
       "gx:involvedParties": {
         "@id": "ex:LegalPerson_712#cs"
       },
-      "gx:mimeTypes": "application/vnd.cryptomator.vault",
       "gx:governingLawCountries": "BO",
       "gx:url": {
-        "@value": "ipfs://myCID",
+        "@value": "http://example.org/anyURL",
         "@type": "xsd:anyURI"
       }
     }
@@ -318,10 +309,9 @@
       },
       "gx:governingLawCountries": "CW",
       "gx:url": {
-        "@value": "ipfs://myCID",
+        "@value": "http://example.org/anyURL",
         "@type": "xsd:anyURI"
-      },
-      "gx:mimeTypes": "application/merge-patch+json"
+      }
     }
   },
   {
@@ -342,10 +332,9 @@
         "@id": "ex:LegalPerson_712#cs"
       },
       "gx:url": {
-        "@value": "ipfs://myCID",
+        "@value": "http://example.org/anyURL",
         "@type": "xsd:anyURI"
       },
-      "gx:mimeTypes": "application/pgp-signature",
       "gx:governingLawCountries": "SZ"
     }
   },
@@ -365,13 +354,12 @@
       "@id": "ex:DocumentChangeProcedures_419#cs",
       "gx:governingLawCountries": "SM",
       "gx:url": {
-        "@value": "ipfs://myCID",
+        "@value": "http://example.org/anyURL",
         "@type": "xsd:anyURI"
       },
       "gx:involvedParties": {
         "@id": "ex:LegalPerson_712#cs"
-      },
-      "gx:mimeTypes": "image/vnd.fst"
+      }
     }
   },
   {
@@ -388,9 +376,8 @@
     "validFrom": "2025-01-13T14:25:50.229+00:00",
     "credentialSubject": {
       "@id": "ex:EmployeeResponsibilities_47#cs",
-      "gx:mimeTypes": "application/fastsoap",
       "gx:url": {
-        "@value": "ipfs://myCID",
+        "@value": "http://example.org/anyURL",
         "@type": "xsd:anyURI"
       },
       "gx:governingLawCountries": "KR",
@@ -413,13 +400,12 @@
     "validFrom": "2025-01-13T14:25:50.229+00:00",
     "credentialSubject": {
       "@id": "ex:EnvironmentalImpactReport_775#cs",
-      "gx:mimeTypes": "application/vnd.commonspace",
       "gx:involvedParties": {
         "@id": "ex:LegalPerson_712#cs"
       },
       "gx:governingLawCountries": "BM",
       "gx:url": {
-        "@value": "ipfs://myCID",
+        "@value": "http://example.org/anyURL",
         "@type": "xsd:anyURI"
       }
     }
@@ -440,10 +426,9 @@
       "@id": "ex:GovernmentInvestigationManagement_619#cs",
       "gx:governingLawCountries": "NU",
       "gx:url": {
-        "@value": "ipfs://myCID",
+        "@value": "http://example.org/anyURL",
         "@type": "xsd:anyURI"
       },
-      "gx:mimeTypes": "application/vnd.google-earth.kmz",
       "gx:involvedParties": {
         "@id": "ex:LegalPerson_712#cs"
       }
@@ -467,11 +452,10 @@
         "@id": "ex:LegalPerson_712#cs"
       },
       "gx:url": {
-        "@value": "ipfs://myCID",
+        "@value": "http://example.org/anyURL",
         "@type": "xsd:anyURI"
       },
-      "gx:governingLawCountries": "CX",
-      "gx:mimeTypes": "application/simple-message-summary"
+      "gx:governingLawCountries": "CX"
     }
   },
   {
@@ -493,10 +477,9 @@
       },
       "gx:governingLawCountries": "GM",
       "gx:url": {
-        "@value": "ipfs://myCID",
+        "@value": "http://example.org/anyURL",
         "@type": "xsd:anyURI"
-      },
-      "gx:mimeTypes": "video/vnd.radgamettools.smacker"
+      }
     }
   },
   {
@@ -514,14 +497,13 @@
     "credentialSubject": {
       "@id": "ex:InformationSecurityRiskManagement_761#cs",
       "gx:url": {
-        "@value": "ipfs://myCID",
+        "@value": "http://example.org/anyURL",
         "@type": "xsd:anyURI"
       },
       "gx:governingLawCountries": "SG",
       "gx:involvedParties": {
         "@id": "ex:LegalPerson_712#cs"
-      },
-      "gx:mimeTypes": "application/vnd.3gpp.mcvideo-ue-config+xml"
+      }
     }
   },
   {
@@ -540,13 +522,12 @@
       "@id": "ex:LegallyBindingAct_839#cs",
       "gx:governingLawCountries": "IO",
       "gx:url": {
-        "@value": "ipfs://myCID",
+        "@value": "http://example.org/anyURL",
         "@type": "xsd:anyURI"
       },
       "gx:involvedParties": {
         "@id": "ex:LegalPerson_712#cs"
-      },
-      "gx:mimeTypes": "application/vnd.ipld.car"
+      }
     }
   },
   {
@@ -568,10 +549,9 @@
       },
       "gx:governingLawCountries": "BN",
       "gx:url": {
-        "@value": "ipfs://myCID",
+        "@value": "http://example.org/anyURL",
         "@type": "xsd:anyURI"
-      },
-      "gx:mimeTypes": "application/3gpdash-qoe-report+xml"
+      }
     }
   },
   {
@@ -593,10 +573,9 @@
         "@id": "ex:LegalPerson_712#cs"
       },
       "gx:url": {
-        "@value": "ipfs://myCID",
+        "@value": "http://example.org/anyURL",
         "@type": "xsd:anyURI"
-      },
-      "gx:mimeTypes": "application/vnd.openxmlformats-officedocument.wordprocessingml.styles+xml"
+      }
     }
   },
   {
@@ -614,13 +593,12 @@
     "credentialSubject": {
       "@id": "ex:ProcurementManagementSecurity_207#cs",
       "gx:url": {
-        "@value": "ipfs://myCID",
+        "@value": "http://example.org/anyURL",
         "@type": "xsd:anyURI"
       },
       "gx:involvedParties": {
         "@id": "ex:LegalPerson_712#cs"
       },
-      "gx:mimeTypes": "application/vnd.ipld.raw",
       "gx:governingLawCountries": "CZ"
     }
   },
@@ -639,10 +617,9 @@
     "credentialSubject": {
       "@id": "ex:ProductSecurity_815#cs",
       "gx:url": {
-        "@value": "ipfs://myCID",
+        "@value": "http://example.org/anyURL",
         "@type": "xsd:anyURI"
       },
-      "gx:mimeTypes": "application/vnd.mfmp",
       "gx:governingLawCountries": "JE",
       "gx:involvedParties": {
         "@id": "ex:LegalPerson_712#cs"
@@ -667,9 +644,8 @@
       "gx:involvedParties": {
         "@id": "ex:LegalPerson_712#cs"
       },
-      "gx:mimeTypes": "application/vnd.joost.joda-archive",
       "gx:url": {
-        "@value": "ipfs://myCID",
+        "@value": "http://example.org/anyURL",
         "@type": "xsd:anyURI"
       }
     }
@@ -688,13 +664,12 @@
     "validFrom": "2025-01-13T14:25:50.230+00:00",
     "credentialSubject": {
       "@id": "ex:SecurityIncidentManagement_112#cs",
-      "gx:mimeTypes": "application/vnd.etsi.iptvueprofile+xml",
       "gx:involvedParties": {
         "@id": "ex:LegalPerson_712#cs"
       },
       "gx:governingLawCountries": "MT",
       "gx:url": {
-        "@value": "ipfs://myCID",
+        "@value": "http://example.org/anyURL",
         "@type": "xsd:anyURI"
       }
     }
@@ -714,11 +689,10 @@
     "credentialSubject": {
       "@id": "ex:ServiceAgreementOffer_462#cs",
       "gx:url": {
-        "@value": "ipfs://myCID",
+        "@value": "http://example.org/anyURL",
         "@type": "xsd:anyURI"
       },
       "gx:governingLawCountries": "TT",
-      "gx:mimeTypes": "video/matroska",
       "gx:involvedParties": {
         "@id": "ex:LegalPerson_712#cs"
       }
@@ -742,11 +716,10 @@
         "@id": "ex:LegalPerson_712#cs"
       },
       "gx:url": {
-        "@value": "ipfs://myCID",
+        "@value": "http://example.org/anyURL",
         "@type": "xsd:anyURI"
       },
-      "gx:governingLawCountries": "SE",
-      "gx:mimeTypes": "application/tamp-apex-update-confirm"
+      "gx:governingLawCountries": "SE"
     }
   },
   {
@@ -865,7 +838,7 @@
       "@id": "ex:ContactInformation_229#cs",
       "gx:email": "agOpqHac",
       "gx:url": {
-        "@value": "ipfs://myCID",
+        "@value": "http://example.org/anyURL",
         "@type": "xsd:anyURI"
       }
     }
@@ -884,9 +857,8 @@
     "validFrom": "2025-01-13T14:25:50.230+00:00",
     "credentialSubject": {
       "@id": "ex:LegalDocument_418#cs",
-      "gx:mimeTypes": "application/vnd.patientecommsdoc",
       "gx:url": {
-        "@value": "ipfs://myCID",
+        "@value": "http://example.org/anyURL",
         "@type": "xsd:anyURI"
       },
       "gx:involvedParties": {
@@ -913,13 +885,13 @@
         "@id": "ex:LegalDocument_418#cs"
       },
       "gx:documentations": {
-        "@value": "ipfs://myCID",
+        "@value": "http://example.org/anyURL",
         "@type": "xsd:anyURI"
       },
       "gx:deletionMethods": "OXMCcjVS",
       "gx:formats": "YNdRxFWn",
       "gx:pricing": {
-        "@value": "ipfs://myCID",
+        "@value": "http://example.org/anyURL",
         "@type": "xsd:anyURI"
       },
       "gx:deletionTimeframe": "zzYEMrmw",
@@ -1071,7 +1043,7 @@
     "credentialSubject": {
       "@id": "ex:TermsAndConditions_852#cs",
       "gx:url": {
-        "@value": "ipfs://myCID",
+        "@value": "http://example.org/anyURL",
         "@type": "xsd:anyURI"
       },
       "gx:hash": "KWySHNUG"
@@ -1254,9 +1226,8 @@
     "validFrom": "2025-01-13T14:25:50.232+00:00",
     "credentialSubject": {
       "@id": "ex:LegalDocument_138#cs",
-      "gx:mimeTypes": "application/vnd.datalog",
       "gx:url": {
-        "@value": "ipfs://myCID",
+        "@value": "http://example.org/anyURL",
         "@type": "xsd:anyURI"
       },
       "gx:involvedParties": {
@@ -1432,9 +1403,8 @@
     "validFrom": "2025-01-13T14:25:50.232+00:00",
     "credentialSubject": {
       "@id": "ex:LegalDocument_547#cs",
-      "gx:mimeTypes": "application/ld+json",
       "gx:url": {
-        "@value": "ipfs://myCID",
+        "@value": "http://example.org/anyURL",
         "@type": "xsd:anyURI"
       },
       "gx:involvedParties": {

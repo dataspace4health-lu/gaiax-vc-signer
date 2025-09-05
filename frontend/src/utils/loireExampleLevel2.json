@@ -43,7 +43,7 @@
     "validFrom": "2024-10-11T06:52:40.584772Z",
     "credentialSubject": {
       "@id": "ex:Address_816#cs",
-      "gx:countryName": "jcfjcOcZ",
+      "gx:countryName": "Belgium",
       "gx:countryCode": "BE"
     }
   },
@@ -52,7 +52,8 @@
       "https://www.w3.org/ns/credentials/v2",
       "https://w3id.org/gaia-x/development#",
       {
-        "ex": "http://example.org/"
+        "ex": "http://example.org/",
+        "schema": "https://schema.org/"
       }
     ],
     "@id": "ex:LegalPerson_701",
@@ -64,9 +65,7 @@
     "validFrom": "2024-10-11T06:52:40.584774Z",
     "credentialSubject": {
       "@id": "ex:LegalPerson_701#cs",
-      "gx:subOrganisationOf": {
-        "@id": "ex:LegalPerson_701#cs"
-      },
+      "schema:name": "Gaia-X European Association for Data and Cloud AISBL",
       "gx:registrationNumber": {
         "@id": "https://example.org/subjects/123"
       },
@@ -75,9 +74,6 @@
       },
       "gx:legalAddress": {
         "@id": "ex:Address_816#cs"
-      },
-      "gx:parentOrganizationOf": {
-        "@id": "ex:LegalPerson_701#cs"
       }
     }
   },
@@ -135,15 +131,14 @@
     "validFrom": "2024-10-11T06:52:40.584816Z",
     "credentialSubject": {
       "@id": "ex:CustomerDataProcessingTerms_320#cs",
-      "gx:mimeTypes": "audio/EVRCWB1",
       "gx:url": {
-        "@value": "ipfs://myCID",
+        "@value": "http://example.org/anyURL",
         "@type": "xsd:anyURI"
       },
       "gx:involvedParties": {
         "@id": "ex:LegalPerson_701#cs"
       },
-      "gx:governingLawCountries": "SI"
+      "gx:governingLawCountries": "FR"
     }
   },
   {
@@ -166,10 +161,9 @@
       "gx:involvedParties": {
         "@id": "ex:LegalPerson_701#cs"
       },
-      "gx:governingLawCountries": "MS",
-      "gx:mimeTypes": "application/oxps",
+      "gx:governingLawCountries": "FR",
       "gx:url": {
-        "@value": "ipfs://myCID",
+        "@value": "http://example.org/anyURL",
         "@type": "xsd:anyURI"
       }
     }
@@ -191,10 +185,9 @@
     "validFrom": "2024-10-11T06:52:40.584822Z",
     "credentialSubject": {
       "@id": "ex:CustomerDataAccessTerms_32#cs",
-      "gx:governingLawCountries": "SN",
-      "gx:mimeTypes": "application/vnd.exstream-package",
+      "gx:governingLawCountries": "FR",
       "gx:url": {
-        "@value": "ipfs://myCID",
+        "@value": "http://example.org/anyURL",
         "@type": "xsd:anyURI"
       },
       "gx:involvedParties": {
@@ -223,11 +216,11 @@
         "@id": "ex:LegalPerson_701#cs"
       },
       "gx:url": {
-        "@value": "ipfs://myCID",
+        "@value": "http://example.org/anyURL",
         "@type": "xsd:anyURI"
       },
       "gx:mimeTypes": "application/vnd.antix.game-component",
-      "gx:governingLawCountries": "NR"
+      "gx:governingLawCountries": "FR"
     }
   },
   {
@@ -270,7 +263,7 @@
       "gx:providerContactInformation": {
         "@type": "gx:ContactInformation",
         "gx:url": {
-          "@value": "ipfs://myCID",
+          "@value": "http://example.org/anyURL",
           "@type": "xsd:anyURI"
         }
       },
