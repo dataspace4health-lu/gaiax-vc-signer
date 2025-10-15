@@ -1,0 +1,86 @@
+[
+  {
+    "@context": [
+      "https://www.w3.org/ns/credentials/v2",
+      "https://w3id.org/gaia-x/development#",
+      {
+        "vcard": "http://www.w3.org/2006/vcard/ns#",
+        "schema": "https://schema.org/"
+      }
+    ],
+    "id": "https://gaia-x.eu/.well-known/legal-person.json",
+    "type": [
+      "VerifiableCredential",
+      "gx:LegalPerson"
+    ],
+    "issuer": "did:web:gaia-x.eu",
+    "validFrom": "2025-10-06T15:44:02.303+02:00",
+    "validUntil": "2026-01-04T15:44:02.304+01:00",
+    "credentialSubject": {
+      "schema:name": "Gaia-X European Association for Data and Cloud AISBL",
+      "gx:registrationNumber": {
+        "id": "https://gaia-x.eu/.well-known/vatID.json#cs"
+      },
+      "gx:headquartersAddress": {
+        "type": "gx:Address",
+        "gx:countryCode": "BE",
+        "vcard:street-address": "6-9 Avenue des Arts",
+        "vcard:locality": "Brussels",
+        "vcard:postal-code": "1210"
+      },
+      "gx:legalAddress": {
+        "type": "gx:Address",
+        "gx:countryCode": "BE",
+        "vcard:street-address": "6-9 Avenue des Arts",
+        "vcard:locality": "Brussels",
+        "vcard:postal-code": "1210"
+      },
+      "id": "https://gaia-x.eu/.well-known/legal-person.json#cs"
+    }
+  },
+  {
+    "@context": [
+      "https://www.w3.org/ns/credentials/v2",
+      "https://w3id.org/gaia-x/development#"
+    ],
+    "type": [
+      "VerifiableCredential",
+      "gx:VatID"
+    ],
+    "id": "https://gaia-x.eu/.well-known/vatID.json",
+    "name": "VAT ID",
+    "description": "Value Added Tax Identifier",
+    "issuer": "did:web:registrationnumber.notary.lab.gaia-x.eu:v2",
+    "validFrom": "2025-10-06T13:43:49.569+00:00",
+    "validUntil": "2026-01-04T13:43:49.570+00:00",
+    "credentialSubject": {
+      "id": "https://gaia-x.eu/.well-known/vatID.json#cs",
+      "type": "gx:VatID",
+      "gx:vatID": "BE0762747721",
+      "gx:countryCode": "BE"
+    },
+    "evidence": {
+      "gx:evidenceOf": "gx:VatID",
+      "gx:evidenceURL": "http://ec.europa.eu/taxation_customs/vies/services/checkVatService",
+      "gx:executionDate": "2025-10-06T13:43:49.569+00:00"
+    }
+  },
+  {
+    "@context": [
+      "https://www.w3.org/ns/credentials/v2",
+      "https://w3id.org/gaia-x/development#"
+    ],
+    "type": [
+      "VerifiableCredential",
+      "gx:Issuer"
+    ],
+    "issuer": "did:web:gaia-x.eu",
+    "id": "https://gaia-x.eu/.well-known/terms-and-conditions.json",
+    "validUntil": "2026-01-04T15:44:02.307+01:00",
+    "validFrom": "2025-10-06T15:44:02.307+02:00",
+    "credentialSubject": {
+      "id": "https://gaia-x.eu/.well-known/terms-and-conditions.json#cs",
+      "gaiaxTermsAndConditions": "4bd7554097444c960292b4726c2efa1373485e8a5565d94d41195214c5e0ceb3"
+    }
+  }
+]

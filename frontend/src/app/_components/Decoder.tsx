@@ -23,6 +23,7 @@ import signedVPExemple from '@/utils/signed-VP-Exemple'
 import signedLevel2VPExemple from '@/utils/signed-Level2-VP-Exemple'
 import signedLevel3VPExemple from '@/utils/signed-Level3-VP-Exemple'
 import { decode } from '@/utils/services'
+import signedParticipantVPExemple from '@/utils/signed-Participant-VP-Exemple'
 
 const DecoderComponent: FC = () => {
   const { globalState, updateGlobalState } = useGlobalState()
@@ -35,6 +36,7 @@ const DecoderComponent: FC = () => {
   const [showScrollButton, setShowScrollButton] = useState(false)
   const [isScrollToTop, setIsScrollToTop] = useState(false)
 
+  const SIGNED_PARTICIPANT_VERIFIABLE_PRESENTATION = 'Signed Participant Verifiable Presentation Example'
   const SIGNED_VP_FOR_STANDARD_COMPLIANCE = 'Signed Standard Compliance Verifiable Presentation Example'
   const SIGNED_VP_FOR_LEVEL_1 = 'Signed Level 1 Verifiable Presentation Example'
   const SIGNED_VP_FOR_LEVEL_2 = 'Signed Level 2 Verifiable Presentation Example'
@@ -58,27 +60,48 @@ const DecoderComponent: FC = () => {
   const handleSelectChange = (value: string | null) => {
     setError(undefined)
     setDecoderAreaValue(false)
-    if (value === SIGNED_VP_FOR_LEVEL_1 || value === SIGNED_VP_FOR_STANDARD_COMPLIANCE) {
-      try {
-        setVPExempleValue(signedVPExemple)
-      } catch (error) {
-        setError(typeof error === 'string' ? error : 'Something went wrong, please check and try again')
+    switch (value) {
+      case SIGNED_VP_FOR_LEVEL_1:
+      case SIGNED_VP_FOR_STANDARD_COMPLIANCE:
+        try {
+          setVPExempleValue(signedVPExemple)
+        } catch (error) {
+          setError(typeof error === 'string' ? error : 'Something went wrong, please check and try again')
+          setVcArray([])
+        }
+        break
+
+      case SIGNED_PARTICIPANT_VERIFIABLE_PRESENTATION:
+        try {
+          setVPExempleValue(signedParticipantVPExemple)
+        } catch (error) {
+          setError(typeof error === 'string' ? error : 'Something went wrong, please check and try again')
+          setVcArray([])
+        }
+        break
+
+      case SIGNED_VP_FOR_LEVEL_2:
+        try {
+          setVPExempleValue(signedLevel2VPExemple)
+        } catch (error) {
+          setError(typeof error === 'string' ? error : 'Something went wrong, please check and try again')
+          setVcArray([])
+        }
+        break
+
+      case SIGNED_VP_FOR_LEVEL_3:
+        try {
+          setVPExempleValue(signedLevel3VPExemple)
+        } catch (error) {
+          setError(typeof error === 'string' ? error : 'Something went wrong, please check and try again')
+          setVcArray([])
+        }
+        break
+
+      default:
+        setError('Invalid selection')
         setVcArray([])
-      }
-    } else if (value === SIGNED_VP_FOR_LEVEL_2) {
-      try {
-        setVPExempleValue(signedLevel2VPExemple)
-      } catch (error) {
-        setError(typeof error === 'string' ? error : 'Something went wrong, please check and try again')
-        setVcArray([])
-      }
-    } else if (value === SIGNED_VP_FOR_LEVEL_3) {
-      try {
-        setVPExempleValue(signedLevel3VPExemple)
-      } catch (error) {
-        setError(typeof error === 'string' ? error : 'Something went wrong, please check and try again')
-        setVcArray([])
-      }
+        break
     }
   }
 
@@ -99,7 +122,7 @@ const DecoderComponent: FC = () => {
       setIsScrollToTop(false)
     }
   }, [])
-  
+
   useEffect(() => {
     window.addEventListener('scroll', handleScroll)
     return () => {
@@ -151,6 +174,10 @@ const DecoderComponent: FC = () => {
             <Select
               placeholder="Signed Verifiable Presentation Examples"
               data={[
+                {
+                  value: SIGNED_PARTICIPANT_VERIFIABLE_PRESENTATION,
+                  label: SIGNED_PARTICIPANT_VERIFIABLE_PRESENTATION
+                },
                 { value: SIGNED_VP_FOR_STANDARD_COMPLIANCE, label: SIGNED_VP_FOR_STANDARD_COMPLIANCE },
                 { value: SIGNED_VP_FOR_LEVEL_1, label: SIGNED_VP_FOR_LEVEL_1 },
                 { value: SIGNED_VP_FOR_LEVEL_2, label: SIGNED_VP_FOR_LEVEL_2 },

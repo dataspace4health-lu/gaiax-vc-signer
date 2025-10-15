@@ -20,6 +20,7 @@ import { verifyVc } from '@/utils/services'
 import loireCredentialsExampleForLevel1 from '@/utils/loireExampleLevel1.json'
 import loireCredentialsExampleForLevel2 from '@/utils/loireExampleLevel2.json'
 import loireCredentialsExampleForLevel3 from '@/utils/loireExampleLevel3.json'
+import participanExemple from '@/utils/participantExemple.json'
 
 interface FormDto {
   credentials: [{ id: string; data: string }]
@@ -29,6 +30,7 @@ const VcVerifierComponent: FC = () => {
   const router = useRouter()
   const { updateGlobalState } = useGlobalState()
 
+  const UNSIGNED_PARTICIPANT_VERIFIABLE_PRESENTATION = 'Unsigned Participant Verifiable Presentation Example'
   const UNSIGNED_VP_FOR_STANDARD_COMPLIANCE = 'Unsigned Standard Compliance Verifiable Presentation Example'
   const UNSIGNED_VP_FOR_LEVEL_1 = 'Unsigned Level 1 Verifiable Presentation Example'
   const UNSIGNED_VP_FOR_LEVEL_2 = 'Unsigned Level 2 Verifiable Presentation Example'
@@ -67,6 +69,15 @@ const VcVerifierComponent: FC = () => {
     handleFormReset()
 
     loireCredentialsExampleForLevel1.forEach((credential) => {
+      form.insertListItem('credentials', {
+        id: Math.floor(Math.random() * 500).toString(),
+        data: JSON.stringify(credential, null, 2)
+      })
+    })
+  }, [handleFormReset, form])
+  const onUseParticipantVPExample = useCallback(async () => {
+    handleFormReset()
+    participanExemple.forEach((credential) => {
       form.insertListItem('credentials', {
         id: Math.floor(Math.random() * 500).toString(),
         data: JSON.stringify(credential, null, 2)
@@ -160,26 +171,46 @@ const VcVerifierComponent: FC = () => {
     window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' })
   }
 
-  const handleSelectChange = (value: string | null) => {
+  const handleSelectChange = async (value: string | null) => {
     setError(undefined)
-    if (value === UNSIGNED_VP_FOR_LEVEL_1 || value === UNSIGNED_VP_FOR_STANDARD_COMPLIANCE) {
-      try {
-        onUseLoireExampleForLevel1()
-      } catch (error) {
-        setError(typeof error === 'string' ? error : 'Something went wrong, please check and try again')
-      }
-    } else if (value === UNSIGNED_VP_FOR_LEVEL_2) {
-      try {
-        onUseLoireExampleForLevel2()
-      } catch (error) {
-        setError(typeof error === 'string' ? error : 'Something went wrong, please check and try again')
-      }
-    } else if (value === UNSIGNED_VP_FOR_LEVEL_3) {
-      try {
-        onUseLoireExampleForLevel3()
-      } catch (error) {
-        setError(typeof error === 'string' ? error : 'Something went wrong, please check and try again')
-      }
+
+    switch (value) {
+      case UNSIGNED_VP_FOR_LEVEL_1:
+      case UNSIGNED_VP_FOR_STANDARD_COMPLIANCE:
+        try {
+          onUseLoireExampleForLevel1()
+        } catch (error) {
+          setError(typeof error === 'string' ? error : 'Something went wrong, please check and try again')
+        }
+        break
+
+      case UNSIGNED_PARTICIPANT_VERIFIABLE_PRESENTATION:
+        try {
+          await onUseParticipantVPExample()
+        } catch (error) {
+          setError(typeof error === 'string' ? error : 'Something went wrong, please check and try again')
+        }
+        break
+
+      case UNSIGNED_VP_FOR_LEVEL_2:
+        try {
+          onUseLoireExampleForLevel2()
+        } catch (error) {
+          setError(typeof error === 'string' ? error : 'Something went wrong, please check and try again')
+        }
+        break
+
+      case UNSIGNED_VP_FOR_LEVEL_3:
+        try {
+          onUseLoireExampleForLevel3()
+        } catch (error) {
+          setError(typeof error === 'string' ? error : 'Something went wrong, please check and try again')
+        }
+        break
+
+      default:
+        setError('Invalid selection')
+        break
     }
   }
 
@@ -221,6 +252,7 @@ const VcVerifierComponent: FC = () => {
                 <Select
                   placeholder="Unsigned Verifiable Presentation Examples"
                   data={[
+                    { value: UNSIGNED_PARTICIPANT_VERIFIABLE_PRESENTATION, label: UNSIGNED_PARTICIPANT_VERIFIABLE_PRESENTATION },
                     { value: UNSIGNED_VP_FOR_STANDARD_COMPLIANCE, label: UNSIGNED_VP_FOR_STANDARD_COMPLIANCE },
                     { value: UNSIGNED_VP_FOR_LEVEL_1, label: UNSIGNED_VP_FOR_LEVEL_1 },
                     { value: UNSIGNED_VP_FOR_LEVEL_2, label: UNSIGNED_VP_FOR_LEVEL_2 },
