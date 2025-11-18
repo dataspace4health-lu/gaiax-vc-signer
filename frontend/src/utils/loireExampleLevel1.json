@@ -8,7 +8,10 @@
       }
     ],
     "@id": "ex:GPSUnit_78",
-    "type": ["VerifiableCredential", "gx:GPSUnit"],
+    "type": [
+      "VerifiableCredential",
+      "gx:GPSUnit"
+    ],
     "issuer": "did:web:gaia-x.eu",
     "validFrom": "2025-01-13T14:25:50.227+00:00",
     "credentialSubject": {
@@ -31,7 +34,10 @@
       }
     ],
     "@id": "ex:GPSLocation_543",
-    "type": ["VerifiableCredential", "gx:GPSLocation"],
+    "type": [
+      "VerifiableCredential",
+      "gx:GPSLocation"
+    ],
     "issuer": "did:web:gaia-x.eu",
     "validFrom": "2025-01-13T14:25:50.228+00:00",
     "credentialSubject": {
@@ -55,7 +61,10 @@
       }
     ],
     "@id": "ex:LegalPerson_712",
-    "type": ["VerifiableCredential", "gx:LegalPerson"],
+    "type": [
+      "VerifiableCredential",
+      "gx:LegalPerson"
+    ],
     "issuer": "did:web:gaia-x.eu",
     "validFrom": "2025-01-13T14:25:50.228+00:00",
     "credentialSubject": {
@@ -83,7 +92,10 @@
       }
     ],
     "@id": "ex:AccessControlManagement_895",
-    "type": ["VerifiableCredential", "gx:AccessControlManagement"],
+    "type": [
+      "VerifiableCredential",
+      "gx:AccessControlManagement"
+    ],
     "issuer": "did:web:gaia-x.eu",
     "validFrom": "2025-01-13T14:25:50.228+00:00",
     "credentialSubject": {
@@ -107,7 +119,10 @@
       }
     ],
     "@id": "ex:AssetsManagement_222",
-    "type": ["VerifiableCredential", "gx:AssetsManagement"],
+    "type": [
+      "VerifiableCredential",
+      "gx:AssetsManagement"
+    ],
     "issuer": "did:web:gaia-x.eu",
     "validFrom": "2025-01-13T14:25:50.228+00:00",
     "credentialSubject": {
@@ -131,7 +146,10 @@
       }
     ],
     "@id": "ex:BusinessContinuityMeasures_646",
-    "type": ["VerifiableCredential", "gx:BusinessContinuityMeasures"],
+    "type": [
+      "VerifiableCredential",
+      "gx:BusinessContinuityMeasures"
+    ],
     "issuer": "did:web:gaia-x.eu",
     "validFrom": "2025-01-13T14:25:50.228+00:00",
     "credentialSubject": {
@@ -155,7 +173,10 @@
       }
     ],
     "@id": "ex:ChangeAndConfigurationManagement_562",
-    "type": ["VerifiableCredential", "gx:ChangeAndConfigurationManagement"],
+    "type": [
+      "VerifiableCredential",
+      "gx:ChangeAndConfigurationManagement"
+    ],
     "issuer": "did:web:gaia-x.eu",
     "validFrom": "2025-01-13T14:25:50.228+00:00",
     "credentialSubject": {
@@ -179,7 +200,10 @@
       }
     ],
     "@id": "ex:ComplianceAssurance_976",
-    "type": ["VerifiableCredential", "gx:ComplianceAssurance"],
+    "type": [
+      "VerifiableCredential",
+      "gx:ComplianceAssurance"
+    ],
     "issuer": "did:web:gaia-x.eu",
     "validFrom": "2025-01-13T14:25:50.228+00:00",
     "credentialSubject": {
@@ -203,7 +227,10 @@
       }
     ],
     "@id": "ex:CopyrightAndIntellectualPropertyDocument_553",
-    "type": ["VerifiableCredential", "gx:CopyrightAndIntellectualPropertyDocument"],
+    "type": [
+      "VerifiableCredential",
+      "gx:CopyrightAndIntellectualPropertyDocument"
+    ],
     "issuer": "did:web:gaia-x.eu",
     "validFrom": "2025-01-13T14:25:50.228+00:00",
     "credentialSubject": {
@@ -227,7 +254,10 @@
       }
     ],
     "@id": "ex:CustomerAuditingRights_452",
-    "type": ["VerifiableCredential", "gx:CustomerAuditingRights"],
+    "type": [
+      "VerifiableCredential",
+      "gx:CustomerAuditingRights"
+    ],
     "issuer": "did:web:gaia-x.eu",
     "validFrom": "2025-01-13T14:25:50.228+00:00",
     "credentialSubject": {
@@ -251,7 +281,10 @@
       }
     ],
     "@id": "ex:CustomerDataAccessTerms_903",
-    "type": ["VerifiableCredential", "gx:CustomerDataAccessTerms"],
+    "type": [
+      "VerifiableCredential",
+      "gx:CustomerDataAccessTerms"
+    ],
     "issuer": "did:web:gaia-x.eu",
     "validFrom": "2025-01-13T14:25:50.229+00:00",
     "credentialSubject": {
@@ -275,7 +308,10 @@
       }
     ],
     "@id": "ex:CustomerDataProcessingTerms_530",
-    "type": ["VerifiableCredential", "gx:CustomerDataProcessingTerms"],
+    "type": [
+      "VerifiableCredential",
+      "gx:CustomerDataProcessingTerms"
+    ],
     "issuer": "did:web:gaia-x.eu",
     "validFrom": "2025-01-13T14:25:50.229+00:00",
     "credentialSubject": {
@@ -299,7 +335,10 @@
       }
     ],
     "@id": "ex:DataProtectionRegulationMeasures_110",
-    "type": ["VerifiableCredential", "gx:DataProtectionRegulationMeasures"],
+    "type": [
+      "VerifiableCredential",
+      "gx:DataProtectionRegulationMeasures"
+    ],
     "issuer": "did:web:gaia-x.eu",
     "validFrom": "2025-01-13T14:25:50.229+00:00",
     "credentialSubject": {
@@ -323,7 +362,10 @@
       }
     ],
     "@id": "ex:DevelopmentCycleSecurity_651",
-    "type": ["VerifiableCredential", "gx:DevelopmentCycleSecurity"],
+    "type": [
+      "VerifiableCredential",
+      "gx:DevelopmentCycleSecurity"
+    ],
     "issuer": "did:web:gaia-x.eu",
     "validFrom": "2025-01-13T14:25:50.229+00:00",
     "credentialSubject": {
@@ -347,7 +389,10 @@
       }
     ],
     "@id": "ex:DocumentChangeProcedures_419",
-    "type": ["VerifiableCredential", "gx:DocumentChangeProcedures"],
+    "type": [
+      "VerifiableCredential",
+      "gx:DocumentChangeProcedures"
+    ],
     "issuer": "did:web:gaia-x.eu",
     "validFrom": "2025-01-13T14:25:50.229+00:00",
     "credentialSubject": {
@@ -371,7 +416,10 @@
       }
     ],
     "@id": "ex:EmployeeResponsibilities_47",
-    "type": ["VerifiableCredential", "gx:EmployeeResponsibilities"],
+    "type": [
+      "VerifiableCredential",
+      "gx:EmployeeResponsibilities"
+    ],
     "issuer": "did:web:gaia-x.eu",
     "validFrom": "2025-01-13T14:25:50.229+00:00",
     "credentialSubject": {
@@ -395,7 +443,10 @@
       }
     ],
     "@id": "ex:EnvironmentalImpactReport_775",
-    "type": ["VerifiableCredential", "gx:EnvironmentalImpactReport"],
+    "type": [
+      "VerifiableCredential",
+      "gx:EnvironmentalImpactReport"
+    ],
     "issuer": "did:web:gaia-x.eu",
     "validFrom": "2025-01-13T14:25:50.229+00:00",
     "credentialSubject": {
@@ -419,7 +470,10 @@
       }
     ],
     "@id": "ex:GovernmentInvestigationManagement_619",
-    "type": ["VerifiableCredential", "gx:GovernmentInvestigationManagement"],
+    "type": [
+      "VerifiableCredential",
+      "gx:GovernmentInvestigationManagement"
+    ],
     "issuer": "did:web:gaia-x.eu",
     "validFrom": "2025-01-13T14:25:50.229+00:00",
     "credentialSubject": {
@@ -443,7 +497,10 @@
       }
     ],
     "@id": "ex:InformationSecurityOrganization_657",
-    "type": ["VerifiableCredential", "gx:InformationSecurityOrganization"],
+    "type": [
+      "VerifiableCredential",
+      "gx:InformationSecurityOrganization"
+    ],
     "issuer": "did:web:gaia-x.eu",
     "validFrom": "2025-01-13T14:25:50.229+00:00",
     "credentialSubject": {
@@ -467,7 +524,10 @@
       }
     ],
     "@id": "ex:InformationSecurityPolicies_979",
-    "type": ["VerifiableCredential", "gx:InformationSecurityPolicies"],
+    "type": [
+      "VerifiableCredential",
+      "gx:InformationSecurityPolicies"
+    ],
     "issuer": "did:web:gaia-x.eu",
     "validFrom": "2025-01-13T14:25:50.229+00:00",
     "credentialSubject": {
@@ -491,7 +551,10 @@
       }
     ],
     "@id": "ex:InformationSecurityRiskManagement_761",
-    "type": ["VerifiableCredential", "gx:InformationSecurityRiskManagement"],
+    "type": [
+      "VerifiableCredential",
+      "gx:InformationSecurityRiskManagement"
+    ],
     "issuer": "did:web:gaia-x.eu",
     "validFrom": "2025-01-13T14:25:50.229+00:00",
     "credentialSubject": {
@@ -515,7 +578,10 @@
       }
     ],
     "@id": "ex:LegallyBindingAct_839",
-    "type": ["VerifiableCredential", "gx:LegallyBindingAct"],
+    "type": [
+      "VerifiableCredential",
+      "gx:LegallyBindingAct"
+    ],
     "issuer": "did:web:gaia-x.eu",
     "validFrom": "2025-01-13T14:25:50.229+00:00",
     "credentialSubject": {
@@ -539,7 +605,10 @@
       }
     ],
     "@id": "ex:OperationalSecurity_585",
-    "type": ["VerifiableCredential", "gx:OperationalSecurity"],
+    "type": [
+      "VerifiableCredential",
+      "gx:OperationalSecurity"
+    ],
     "issuer": "did:web:gaia-x.eu",
     "validFrom": "2025-01-13T14:25:50.229+00:00",
     "credentialSubject": {
@@ -563,7 +632,10 @@
       }
     ],
     "@id": "ex:PhysicalSecurity_133",
-    "type": ["VerifiableCredential", "gx:PhysicalSecurity"],
+    "type": [
+      "VerifiableCredential",
+      "gx:PhysicalSecurity"
+    ],
     "issuer": "did:web:gaia-x.eu",
     "validFrom": "2025-01-13T14:25:50.229+00:00",
     "credentialSubject": {
@@ -587,7 +659,10 @@
       }
     ],
     "@id": "ex:ProcurementManagementSecurity_207",
-    "type": ["VerifiableCredential", "gx:ProcurementManagementSecurity"],
+    "type": [
+      "VerifiableCredential",
+      "gx:ProcurementManagementSecurity"
+    ],
     "issuer": "did:web:gaia-x.eu",
     "validFrom": "2025-01-13T14:25:50.229+00:00",
     "credentialSubject": {
@@ -611,7 +686,10 @@
       }
     ],
     "@id": "ex:ProductSecurity_815",
-    "type": ["VerifiableCredential", "gx:ProductSecurity"],
+    "type": [
+      "VerifiableCredential",
+      "gx:ProductSecurity"
+    ],
     "issuer": "did:web:gaia-x.eu",
     "validFrom": "2025-01-13T14:25:50.230+00:00",
     "credentialSubject": {
@@ -635,7 +713,10 @@
       }
     ],
     "@id": "ex:RoleAndResponsibilities_135",
-    "type": ["VerifiableCredential", "gx:RoleAndResponsibilities"],
+    "type": [
+      "VerifiableCredential",
+      "gx:RoleAndResponsibilities"
+    ],
     "issuer": "did:web:gaia-x.eu",
     "validFrom": "2025-01-13T14:25:50.230+00:00",
     "credentialSubject": {
@@ -659,7 +740,10 @@
       }
     ],
     "@id": "ex:SecurityIncidentManagement_112",
-    "type": ["VerifiableCredential", "gx:SecurityIncidentManagement"],
+    "type": [
+      "VerifiableCredential",
+      "gx:SecurityIncidentManagement"
+    ],
     "issuer": "did:web:gaia-x.eu",
     "validFrom": "2025-01-13T14:25:50.230+00:00",
     "credentialSubject": {
@@ -683,7 +767,10 @@
       }
     ],
     "@id": "ex:ServiceAgreementOffer_462",
-    "type": ["VerifiableCredential", "gx:ServiceAgreementOffer"],
+    "type": [
+      "VerifiableCredential",
+      "gx:ServiceAgreementOffer"
+    ],
     "issuer": "did:web:gaia-x.eu",
     "validFrom": "2025-01-13T14:25:50.230+00:00",
     "credentialSubject": {
@@ -707,7 +794,10 @@
       }
     ],
     "@id": "ex:UserDocumentationMaintenance_880",
-    "type": ["VerifiableCredential", "gx:UserDocumentationMaintenance"],
+    "type": [
+      "VerifiableCredential",
+      "gx:UserDocumentationMaintenance"
+    ],
     "issuer": "did:web:gaia-x.eu",
     "validFrom": "2025-01-13T14:25:50.230+00:00",
     "credentialSubject": {
@@ -731,7 +821,10 @@
       }
     ],
     "@id": "ex:Measure_565",
-    "type": ["VerifiableCredential", "gx:Measure"],
+    "type": [
+      "VerifiableCredential",
+      "gx:Measure"
+    ],
     "issuer": "did:web:gaia-x.eu",
     "validFrom": "2025-01-13T14:25:50.230+00:00",
     "credentialSubject": {
@@ -831,7 +924,10 @@
       }
     ],
     "@id": "ex:ContactInformation_229",
-    "type": ["VerifiableCredential", "gx:ContactInformation"],
+    "type": [
+      "VerifiableCredential",
+      "gx:ContactInformation"
+    ],
     "issuer": "did:web:gaia-x.eu",
     "validFrom": "2025-01-13T14:25:50.230+00:00",
     "credentialSubject": {
@@ -852,7 +948,10 @@
       }
     ],
     "@id": "ex:LegalDocument_418",
-    "type": ["VerifiableCredential", "gx:LegalDocument"],
+    "type": [
+      "VerifiableCredential",
+      "gx:LegalDocument"
+    ],
     "issuer": "did:web:gaia-x.eu",
     "validFrom": "2025-01-13T14:25:50.230+00:00",
     "credentialSubject": {
@@ -876,7 +975,10 @@
       }
     ],
     "@id": "ex:DataPortability_797",
-    "type": ["VerifiableCredential", "gx:DataPortability"],
+    "type": [
+      "VerifiableCredential",
+      "gx:DataPortability"
+    ],
     "issuer": "did:web:gaia-x.eu",
     "validFrom": "2025-01-13T14:25:50.230+00:00",
     "credentialSubject": {
@@ -911,7 +1013,10 @@
       }
     ],
     "@id": "ex:DataAccountExport_502",
-    "type": ["VerifiableCredential", "gx:DataAccountExport"],
+    "type": [
+      "VerifiableCredential",
+      "gx:DataAccountExport"
+    ],
     "issuer": "did:web:gaia-x.eu",
     "validFrom": "2025-01-13T14:25:50.230+00:00",
     "credentialSubject": {
@@ -930,7 +1035,10 @@
       }
     ],
     "@id": "ex:DataTransfer_351",
-    "type": ["VerifiableCredential", "gx:DataTransfer"],
+    "type": [
+      "VerifiableCredential",
+      "gx:DataTransfer"
+    ],
     "issuer": "did:web:gaia-x.eu",
     "validFrom": "2025-01-13T14:25:50.230+00:00",
     "credentialSubject": {
@@ -948,7 +1056,10 @@
       }
     ],
     "@id": "ex:CustomerInstructions_310",
-    "type": ["VerifiableCredential", "gx:CustomerInstructions"],
+    "type": [
+      "VerifiableCredential",
+      "gx:CustomerInstructions"
+    ],
     "issuer": "did:web:gaia-x.eu",
     "validFrom": "2025-01-13T14:25:50.230+00:00",
     "credentialSubject": {
@@ -970,7 +1081,10 @@
       }
     ],
     "@id": "ex:SubContractor_773",
-    "type": ["VerifiableCredential", "gx:SubContractor"],
+    "type": [
+      "VerifiableCredential",
+      "gx:SubContractor"
+    ],
     "issuer": "did:web:gaia-x.eu",
     "validFrom": "2025-01-13T14:25:50.230+00:00",
     "credentialSubject": {
@@ -994,7 +1108,10 @@
       }
     ],
     "@id": "ex:Resource_348",
-    "type": ["VerifiableCredential", "gx:Resource"],
+    "type": [
+      "VerifiableCredential",
+      "gx:Resource"
+    ],
     "issuer": "did:web:gaia-x.eu",
     "validFrom": "2025-01-13T14:25:50.231+00:00",
     "credentialSubject": {
@@ -1013,7 +1130,10 @@
       }
     ],
     "@id": "ex:VirtualResource_52",
-    "type": ["VerifiableCredential", "gx:VirtualResource"],
+    "type": [
+      "VerifiableCredential",
+      "gx:VirtualResource"
+    ],
     "issuer": "did:web:gaia-x.eu",
     "validFrom": "2025-01-13T14:25:50.231+00:00",
     "credentialSubject": {
@@ -1037,7 +1157,10 @@
       }
     ],
     "@id": "ex:TermsAndConditions_852",
-    "type": ["VerifiableCredential", "gx:TermsAndConditions"],
+    "type": [
+      "VerifiableCredential",
+      "gx:TermsAndConditions"
+    ],
     "issuer": "did:web:gaia-x.eu",
     "validFrom": "2025-01-13T14:25:50.231+00:00",
     "credentialSubject": {
@@ -1058,7 +1181,10 @@
       }
     ],
     "@id": "ex:GPSUnit_209",
-    "type": ["VerifiableCredential", "gx:GPSUnit"],
+    "type": [
+      "VerifiableCredential",
+      "gx:GPSUnit"
+    ],
     "issuer": "did:web:gaia-x.eu",
     "validFrom": "2025-01-13T14:25:50.231+00:00",
     "credentialSubject": {
@@ -1081,7 +1207,10 @@
       }
     ],
     "@id": "ex:GPSLocation_510",
-    "type": ["VerifiableCredential", "gx:GPSLocation"],
+    "type": [
+      "VerifiableCredential",
+      "gx:GPSLocation"
+    ],
     "issuer": "did:web:gaia-x.eu",
     "validFrom": "2025-01-13T14:25:50.231+00:00",
     "credentialSubject": {
@@ -1105,7 +1234,10 @@
       }
     ],
     "@id": "ex:EnergyMix_208",
-    "type": ["VerifiableCredential", "gx:EnergyMix"],
+    "type": [
+      "VerifiableCredential",
+      "gx:EnergyMix"
+    ],
     "issuer": "did:web:gaia-x.eu",
     "validFrom": "2025-01-13T14:25:50.231+00:00",
     "credentialSubject": {
@@ -1133,7 +1265,10 @@
       }
     ],
     "@id": "ex:GPSUnit_14",
-    "type": ["VerifiableCredential", "gx:GPSUnit"],
+    "type": [
+      "VerifiableCredential",
+      "gx:GPSUnit"
+    ],
     "issuer": "did:web:gaia-x.eu",
     "validFrom": "2025-01-13T14:25:50.231+00:00",
     "credentialSubject": {
@@ -1156,7 +1291,10 @@
       }
     ],
     "@id": "ex:GPSLocation_339",
-    "type": ["VerifiableCredential", "gx:GPSLocation"],
+    "type": [
+      "VerifiableCredential",
+      "gx:GPSLocation"
+    ],
     "issuer": "did:web:gaia-x.eu",
     "validFrom": "2025-01-13T14:25:50.231+00:00",
     "credentialSubject": {
@@ -1180,7 +1318,10 @@
       }
     ],
     "@id": "ex:Resource_288",
-    "type": ["VerifiableCredential", "gx:Resource"],
+    "type": [
+      "VerifiableCredential",
+      "gx:Resource"
+    ],
     "issuer": "did:web:gaia-x.eu",
     "validFrom": "2025-01-13T14:25:50.231+00:00",
     "credentialSubject": {
@@ -1199,7 +1340,10 @@
       }
     ],
     "@id": "ex:AvailabilityZone_863",
-    "type": ["VerifiableCredential", "gx:AvailabilityZone"],
+    "type": [
+      "VerifiableCredential",
+      "gx:AvailabilityZone"
+    ],
     "issuer": "did:web:gaia-x.eu",
     "validFrom": "2025-01-13T14:25:50.231+00:00",
     "credentialSubject": {
@@ -1221,7 +1365,10 @@
       }
     ],
     "@id": "ex:LegalDocument_138",
-    "type": ["VerifiableCredential", "gx:LegalDocument"],
+    "type": [
+      "VerifiableCredential",
+      "gx:LegalDocument"
+    ],
     "issuer": "did:web:gaia-x.eu",
     "validFrom": "2025-01-13T14:25:50.232+00:00",
     "credentialSubject": {
@@ -1245,7 +1392,10 @@
       }
     ],
     "@id": "ex:WaterUsageEffectiveness_798",
-    "type": ["VerifiableCredential", "gx:WaterUsageEffectiveness"],
+    "type": [
+      "VerifiableCredential",
+      "gx:WaterUsageEffectiveness"
+    ],
     "issuer": "did:web:gaia-x.eu",
     "validFrom": "2025-01-13T14:25:50.232+00:00",
     "credentialSubject": {
@@ -1268,7 +1418,10 @@
       }
     ],
     "@id": "ex:EnergyUsageEfficiency_368",
-    "type": ["VerifiableCredential", "gx:EnergyUsageEfficiency"],
+    "type": [
+      "VerifiableCredential",
+      "gx:EnergyUsageEfficiency"
+    ],
     "issuer": "did:web:gaia-x.eu",
     "validFrom": "2025-01-13T14:25:50.232+00:00",
     "credentialSubject": {
@@ -1291,7 +1444,10 @@
       }
     ],
     "@id": "ex:DataCenter",
-    "type": ["VerifiableCredential", "gx:Datacenter"],
+    "type": [
+      "VerifiableCredential",
+      "gx:Datacenter"
+    ],
     "issuer": "did:web:gaia-x.eu",
     "validFrom": "2025-01-13T14:25:50.232+00:00",
     "credentialSubject": {
@@ -1331,7 +1487,10 @@
       }
     ],
     "@id": "ex:GPSUnit_891",
-    "type": ["VerifiableCredential", "gx:GPSUnit"],
+    "type": [
+      "VerifiableCredential",
+      "gx:GPSUnit"
+    ],
     "issuer": "did:web:gaia-x.eu",
     "validFrom": "2025-01-13T14:25:50.232+00:00",
     "credentialSubject": {
@@ -1353,7 +1512,10 @@
       }
     ],
     "@id": "ex:GPSLocation_897",
-    "type": ["VerifiableCredential", "gx:GPSLocation"],
+    "type": [
+      "VerifiableCredential",
+      "gx:GPSLocation"
+    ],
     "issuer": "did:web:gaia-x.eu",
     "validFrom": "2025-01-13T14:25:50.232+00:00",
     "credentialSubject": {
@@ -1377,7 +1539,10 @@
       }
     ],
     "@id": "ex:Address_992",
-    "type": ["VerifiableCredential", "gx:Address"],
+    "type": [
+      "VerifiableCredential",
+      "gx:Address"
+    ],
     "issuer": "did:web:gaia-x.eu",
     "validFrom": "2025-01-13T14:25:50.232+00:00",
     "credentialSubject": {
@@ -1398,7 +1563,10 @@
       }
     ],
     "@id": "ex:LegalDocument_547",
-    "type": ["VerifiableCredential", "gx:LegalDocument"],
+    "type": [
+      "VerifiableCredential",
+      "gx:LegalDocument"
+    ],
     "issuer": "did:web:gaia-x.eu",
     "validFrom": "2025-01-13T14:25:50.232+00:00",
     "credentialSubject": {
@@ -1422,7 +1590,10 @@
       }
     ],
     "@id": "ex:WaterUsageEffectiveness_363",
-    "type": ["VerifiableCredential", "gx:WaterUsageEffectiveness"],
+    "type": [
+      "VerifiableCredential",
+      "gx:WaterUsageEffectiveness"
+    ],
     "issuer": "did:web:gaia-x.eu",
     "validFrom": "2025-01-13T14:25:50.232+00:00",
     "credentialSubject": {
@@ -1445,7 +1616,10 @@
       }
     ],
     "@id": "ex:Resource_22",
-    "type": ["VerifiableCredential", "gx:Resource"],
+    "type": [
+      "VerifiableCredential",
+      "gx:Resource"
+    ],
     "issuer": "did:web:gaia-x.eu",
     "validFrom": "2025-01-13T14:25:50.232+00:00",
     "credentialSubject": {
@@ -1464,7 +1638,10 @@
       }
     ],
     "@id": "ex:AvailabilityZone_726",
-    "type": ["VerifiableCredential", "gx:AvailabilityZone"],
+    "type": [
+      "VerifiableCredential",
+      "gx:AvailabilityZone"
+    ],
     "issuer": "did:web:gaia-x.eu",
     "validFrom": "2025-01-13T14:25:50.232+00:00",
     "credentialSubject": {
@@ -1486,7 +1663,10 @@
       }
     ],
     "@id": "ex:EnergyUsageEfficiency_482",
-    "type": ["VerifiableCredential", "gx:EnergyUsageEfficiency"],
+    "type": [
+      "VerifiableCredential",
+      "gx:EnergyUsageEfficiency"
+    ],
     "issuer": "did:web:gaia-x.eu",
     "validFrom": "2025-01-13T14:25:50.232+00:00",
     "credentialSubject": {
@@ -1509,7 +1689,10 @@
       }
     ],
     "@id": "ex:Datacenter_992",
-    "type": ["VerifiableCredential", "gx:Datacenter"],
+    "type": [
+      "VerifiableCredential",
+      "gx:Datacenter"
+    ],
     "issuer": "did:web:gaia-x.eu",
     "validFrom": "2025-01-13T14:25:50.232+00:00",
     "credentialSubject": {
@@ -1549,7 +1732,10 @@
       }
     ],
     "@id": "ex:DatacenterAllocation_638",
-    "type": ["VerifiableCredential", "gx:DatacenterAllocation"],
+    "type": [
+      "VerifiableCredential",
+      "gx:DatacenterAllocation"
+    ],
     "issuer": "did:web:gaia-x.eu",
     "validFrom": "2025-01-13T14:25:50.232+00:00",
     "credentialSubject": {
@@ -1572,7 +1758,10 @@
       }
     ],
     "@id": "ex:InterconnectionPointIdentifier_616",
-    "type": ["VerifiableCredential", "gx:InterconnectionPointIdentifier"],
+    "type": [
+      "VerifiableCredential",
+      "gx:InterconnectionPointIdentifier"
+    ],
     "issuer": "did:web:gaia-x.eu",
     "validFrom": "2025-01-13T14:25:50.232+00:00",
     "credentialSubject": {
@@ -1597,7 +1786,10 @@
       }
     ],
     "@id": "ex:InternetServiceProvider_21",
-    "type": ["VerifiableCredential", "gx:InternetServiceProvider"],
+    "type": [
+      "VerifiableCredential",
+      "gx:InternetServiceProvider"
+    ],
     "issuer": "did:web:gaia-x.eu",
     "validFrom": "2025-01-13T14:25:50.232+00:00",
     "credentialSubject": {
@@ -1628,7 +1820,10 @@
       }
     ],
     "@id": "ex:PointOfPresence",
-    "type": ["VerifiableCredential", "gx:PointOfPresence"],
+    "type": [
+      "VerifiableCredential",
+      "gx:PointOfPresence"
+    ],
     "issuer": "did:web:gaia-x.eu",
     "validFrom": "2025-01-13T14:25:50.232+00:00",
     "credentialSubject": {
@@ -1668,7 +1863,10 @@
       }
     ],
     "@id": "ex:ServiceOfferingTest",
-    "type": ["VerifiableCredential", "gx:ServiceOffering"],
+    "type": [
+      "VerifiableCredential",
+      "gx:ServiceOffering"
+    ],
     "issuer": "did:web:gaia-x.eu",
     "validFrom": "2025-01-13T14:25:50.232+00:00",
     "credentialSubject": {
@@ -1819,7 +2017,10 @@
       }
     ],
     "@id": "ex:credentialIssuer",
-    "type": ["VerifiableCredential", "gx:Issuer"],
+    "type": [
+      "VerifiableCredential",
+      "gx:Issuer"
+    ],
     "issuer": "did:web:gaia-x.eu",
     "validFrom": "2025-01-13T14:25:50.232+00:00",
     "credentialSubject": {

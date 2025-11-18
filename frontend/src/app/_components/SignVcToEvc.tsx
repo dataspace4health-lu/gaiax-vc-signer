@@ -68,43 +68,43 @@ const VcVerifierComponent: FC = () => {
   const onUseLoireExampleForLevel1 = useCallback(() => {
     handleFormReset()
 
-    loireCredentialsExampleForLevel1.forEach((credential) => {
+    for (const credential of loireCredentialsExampleForLevel1) {
       form.insertListItem('credentials', {
         id: Math.floor(Math.random() * 500).toString(),
         data: JSON.stringify(credential, null, 2)
       })
-    })
+    }
   }, [handleFormReset, form])
   const onUseParticipantVPExample = useCallback(async () => {
     handleFormReset()
-    participanExemple.forEach((credential) => {
+    for (const credential of participanExemple) {
       form.insertListItem('credentials', {
         id: Math.floor(Math.random() * 500).toString(),
         data: JSON.stringify(credential, null, 2)
       })
-    })
+    }
   }, [handleFormReset, form])
 
   const onUseLoireExampleForLevel2 = useCallback(() => {
     handleFormReset()
 
-    loireCredentialsExampleForLevel2.forEach((credential) => {
+    for (const credential of loireCredentialsExampleForLevel2) {
       form.insertListItem('credentials', {
         id: Math.floor(Math.random() * 500).toString(),
         data: JSON.stringify(credential, null, 2)
       })
-    })
+    }
   }, [handleFormReset, form])
 
   const onUseLoireExampleForLevel3 = useCallback(() => {
     handleFormReset()
 
-    loireCredentialsExampleForLevel3.forEach((credential) => {
+    for (const credential of loireCredentialsExampleForLevel3) {
       form.insertListItem('credentials', {
         id: Math.floor(Math.random() * 500).toString(),
         data: JSON.stringify(credential, null, 2)
       })
-    })
+    }
   }, [handleFormReset, form])
 
   useEffect(() => {

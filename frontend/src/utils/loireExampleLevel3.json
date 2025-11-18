@@ -271,6 +271,9 @@
         "gx:policyLanguage": "Rego",
         "gx:policyDocument": "package example\n\ndefault allow = false\n\nallow {\n    input.user == alice\n    input.action == read\n}"
       },
+      "gx:dataPortability": {
+        "@id": "ex:DataPortability_933#cs"
+      },
       "gx:serviceOfferingTermsAndConditions": [
         {
           "type": "gx:TermsAndConditions",
@@ -295,6 +298,30 @@
             "@value": "https://docs.gaia-x.eu/policy-rules-committee/compliance-document/25.03/criteria_cloud_services/#P5.1.7"
           },
           "gx:hash": "ed40335ba45b94acfbd1fb4b089de9a6815923e153ce5becb7702dc1d6d836ff"
+        },
+        {
+          "type": "gx:TermsAndConditions",
+          "gx:url": {
+            "@type": "xsd:anyURI",
+            "@value": "https://docs.gaia-x.eu/policy-rules-committee/compliance-document/25.03/criteria_cloud_services/#P6.1.2"
+          },
+          "gx:hash": "4bf32788ee6b43d92b0b0bff7b85b4c59aad533c9b16e00756077f562c8f480e"
+        },
+        {
+          "type": "gx:TermsAndConditions",
+          "gx:url": {
+            "@type": "xsd:anyURI",
+            "@value": "https://docs.gaia-x.eu/policy-rules-committee/compliance-document/25.03/criteria_cloud_services/#P6.1.3"
+          },
+          "gx:hash": "cd3665fd9aadc68966a3c24588fe1156735ce5b691ee16b5aded3ea62aacd692"
+        },
+        {
+          "type": "gx:TermsAndConditions",
+          "gx:url": {
+            "@type": "xsd:anyURI",
+            "@value": "https://docs.gaia-x.eu/policy-rules-committee/compliance-document/25.03/criteria_cloud_services/#P6.1.4"
+          },
+          "gx:hash": "286b0f637fbb6adb22210db3ec4ed47f4817ba1e07c4e74fae75380ced912377"
         }
       ],
       "gx:legalDocuments": [
@@ -309,6 +336,9 @@
         },
         {
           "@id": "ex:LegallyBindingAct_82#cs"
+        },
+        {
+          "@id": "ex:EnvironmentalImpactReport_97#cs"
         }
       ],
       "gx:dataAccountExport": {
@@ -331,7 +361,7 @@
     "@context": [
       "https://www.w3.org/ns/credentials/v2",
       {
-        "cap": "https://w3id.org/eclipse-cap/v2.2.1/#",
+        "cap": "https://w3id.org/eclipse-cap/v2.2.1-beta.1/#",
         "ex": "http://example.org/",
         "gx": "https://w3id.org/gaia-x/development#",
         "xsd": "http://www.w3.org/2001/XMLSchema#"
@@ -406,68 +436,30 @@
     "@context": [
       "https://www.w3.org/ns/credentials/v2",
       {
-        "cap": "https://w3id.org/eclipse-cap/v2.2.1/#",
+        "cap": "https://w3id.org/eclipse-cap/v2.2.1-beta.1/#",
         "ex": "http://example.org/",
         "gx": "https://w3id.org/gaia-x/development#",
         "xsd": "http://www.w3.org/2001/XMLSchema#"
       }
     ],
-    "@id": "ex:certification_vc_6760a262-7aee-4d49-bdc7-1717c66c5d26",
+    "@id": "ex:EnvironmentalImpactReport_97",
     "type": [
       "VerifiableCredential",
-      "cap:Certification"
+      "gx:EnvironmentalImpactReport"
     ],
-    "issuer": "did:web:certification.notary.lab.gaia-x.eu:main",
-    "validFrom": "2025-04-24T14:25:50.227+00:00",
-    "validUntil": "2025-11-02T18:12:20.269+00:00",
+    "issuer": "did:web:example.org",
+    "validFrom": "2024-10-11T06:52:40.584823Z",
     "credentialSubject": {
-      "@id": "ex:certification_vc_6760a262-7aee-4d49-bdc7-1717c66c5d26#cs",
-      "@type": "cap:Certification",
-      "cap:object": {
-        "@id": "ex:test#cs",
-        "@type": "cap:Object"
+      "@id": "ex:EnvironmentalImpactReport_97#cs",
+      "gx:url": {
+        "@value": "http://example.org/document11",
+        "@type": "xsd:anyURI"
       },
-      "cap:conformity_assessment_scheme": {
-        "@type": "cap:ConformityAssessmentScheme",
-        "cap:name": "CNDCP",
-        "cap:version": "3.2"
+      "gx:involvedParties": {
+        "@id": "ex:LegalPerson_701#cs"
       },
-      "cap:issuance_datetime": {
-        "@type": "xsd:dateTime",
-        "@value": "2025-03-23T16:24:28.143077"
-      },
-      "cap:valid_from_datetime": {
-        "@type": "xsd:dateTime",
-        "@value": "2025-05-23T16:24:28.143077"
-      },
-      "cap:valid_until_datetime": {
-        "@type": "xsd:dateTime",
-        "@value": "2025-12-23T16:24:28.143077"
-      },
-      "cap:issuer": {
-        "@type": [
-          "cap:ConformityAssessmentBody",
-          "gx:LegalPerson"
-        ],
-        "gx:registrationNumber": {
-          "@id": "https://cab.org/057ecf32-8324-46c3-9ecf-d9e0389c7295lrn.json",
-          "type": "gx:VatID",
-          "gx:vatID": "FR67479076002",
-          "gx:countryCode": "FR"
-        },
-        "description": "AFNOR Certification CAB",
-        "gx:headquartersAddress": {
-          "type": "gx:Address",
-          "countryCode": "FR",
-          "countryName": "France"
-        },
-        "gx:legalAddress": {
-          "type": "gx:Address",
-          "countryCode": "FR",
-          "countryName": "France"
-        },
-        "name": "AFNOR_Certification"
-      }
+      "gx:governingLawCountries": "FR",
+      "gx:mimeTypes": "application/express"
     },
     "evidence": [
       {
@@ -476,5 +468,68 @@
         "digestSRI": "sha256-9b860c2fe0bc4200cf2b94369c82f3806f6db093bd92c3f341fee5e676ff1a60"
       }
     ]
+  },
+  {
+    "@context": [
+      "https://www.w3.org/ns/credentials/v2",
+      "https://w3id.org/gaia-x/development#",
+      {
+        "ex": "http://example.org/"
+      }
+    ],
+    "@id": "ex:DataPortability_933",
+    "type": [
+      "VerifiableCredential",
+      "gx:DataPortability"
+    ],
+    "issuer": "did:web:example.org",
+    "validFrom": "2024-10-11T06:52:40.584780Z",
+    "credentialSubject": {
+      "@id": "ex:DataPortability_933#cs",
+      "gx:resource": "VTWQipnH",
+      "gx:legalDocument": {
+        "@id": "ex:LegalDocument_650#cs"
+      },
+      "gx:deletionTimeframe": "VGelCihg",
+      "gx:formats": "lELoDrkf",
+      "gx:pricing": {
+        "@value": "http://example.org/document3",
+        "@type": "xsd:anyURI"
+      },
+      "gx:means": "JwMNdAGO",
+      "gx:documentations": {
+        "@value": "http://example.org/document4",
+        "@type": "xsd:anyURI"
+      },
+      "gx:deletionMethods": "VwpRZsHU"
+    }
+  },
+  {
+    "@context": [
+      "https://www.w3.org/ns/credentials/v2",
+      "https://w3id.org/gaia-x/development#",
+      {
+        "ex": "http://example.org/"
+      }
+    ],
+    "@id": "ex:LegalDocument_650",
+    "type": [
+      "VerifiableCredential",
+      "gx:LegalDocument"
+    ],
+    "issuer": "did:web:example.org",
+    "validFrom": "2024-10-11T06:52:40.584775Z",
+    "credentialSubject": {
+      "@id": "ex:LegalDocument_650#cs",
+      "gx:involvedParties": {
+        "@id": "ex:LegalPerson_701#cs"
+      },
+      "gx:mimeTypes": "model/u3d",
+      "gx:url": {
+        "@value": "http://example.org/document1",
+        "@type": "xsd:anyURI"
+      },
+      "gx:governingLawCountries": "FR"
+    }
   }
 ]

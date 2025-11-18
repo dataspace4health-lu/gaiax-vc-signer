@@ -272,6 +272,9 @@
         "gx:policyLanguage": "Rego",
         "gx:policyDocument": "package example\n\ndefault allow = false\n\nallow {\n    input.user == alice\n    input.action == read\n}"
       },
+      "gx:dataPortability": {
+        "@id": "ex:DataPortability_933#cs"
+      },
       "gx:serviceOfferingTermsAndConditions": [
         {
           "type": "gx:TermsAndConditions",
@@ -294,6 +297,9 @@
         },
         {
           "@id": "ex:LegallyBindingAct_82#cs"
+        },
+        {
+          "@id": "ex:EnvironmentalImpactReport_97#cs"
         }
       ],
       "gx:dataAccountExport": {
@@ -315,8 +321,99 @@
   {
     "@context": [
       "https://www.w3.org/ns/credentials/v2",
+      "https://w3id.org/gaia-x/development#",
       {
-        "cap": "https://w3id.org/eclipse-cap/v2.2.1/#",
+        "ex": "http://example.org/"
+      }
+    ],
+    "@id": "ex:DataPortability_933",
+    "type": [
+      "VerifiableCredential",
+      "gx:DataPortability"
+    ],
+    "issuer": "did:web:example.org",
+    "validFrom": "2024-10-11T06:52:40.584780Z",
+    "credentialSubject": {
+      "@id": "ex:DataPortability_933#cs",
+      "gx:resource": "VTWQipnH",
+      "gx:legalDocument": {
+        "@id": "ex:LegalDocument_650#cs"
+      },
+      "gx:deletionTimeframe": "VGelCihg",
+      "gx:formats": "lELoDrkf",
+      "gx:pricing": {
+        "@value": "http://example.org/document3",
+        "@type": "xsd:anyURI"
+      },
+      "gx:means": "JwMNdAGO",
+      "gx:documentations": {
+        "@value": "http://example.org/document4",
+        "@type": "xsd:anyURI"
+      },
+      "gx:deletionMethods": "VwpRZsHU"
+    }
+  },
+  {
+    "@context": [
+      "https://www.w3.org/ns/credentials/v2",
+      "https://w3id.org/gaia-x/development#",
+      {
+        "ex": "http://example.org/"
+      }
+    ],
+    "@id": "ex:LegalDocument_650",
+    "type": [
+      "VerifiableCredential",
+      "gx:LegalDocument"
+    ],
+    "issuer": "did:web:example.org",
+    "validFrom": "2024-10-11T06:52:40.584775Z",
+    "credentialSubject": {
+      "@id": "ex:LegalDocument_650#cs",
+      "gx:involvedParties": {
+        "@id": "ex:LegalPerson_701#cs"
+      },
+      "gx:mimeTypes": "model/u3d",
+      "gx:url": {
+        "@value": "http://example.org/document1",
+        "@type": "xsd:anyURI"
+      },
+      "gx:governingLawCountries": "FR"
+    }
+  },
+  {
+    "@context": [
+      "https://www.w3.org/ns/credentials/v2",
+      "https://w3id.org/gaia-x/development#",
+      {
+        "ex": "http://example.org/"
+      }
+    ],
+    "@id": "ex:EnvironmentalImpactReport_97",
+    "type": [
+      "VerifiableCredential",
+      "gx:EnvironmentalImpactReport"
+    ],
+    "issuer": "did:web:example.org",
+    "validFrom": "2024-10-11T06:52:40.584823Z",
+    "credentialSubject": {
+      "@id": "ex:EnvironmentalImpactReport_97#cs",
+      "gx:url": {
+        "@value": "http://example.org/document11",
+        "@type": "xsd:anyURI"
+      },
+      "gx:involvedParties": {
+        "@id": "ex:LegalPerson_701#cs"
+      },
+      "gx:governingLawCountries": "FR",
+      "gx:mimeTypes": "application/express"
+    }
+  },
+  {
+    "@context": [
+      "https://www.w3.org/ns/credentials/v2",
+      {
+        "cap": "https://w3id.org/eclipse-cap/v2.2.1-beta.1/#",
         "ex": "http://example.org/",
         "gx": "https://w3id.org/gaia-x/development#",
         "xsd": "http://www.w3.org/2001/XMLSchema#"
@@ -391,7 +488,7 @@
     "@context": [
       "https://www.w3.org/ns/credentials/v2",
       {
-        "cap": "https://w3id.org/eclipse-cap/v2.2.1/#",
+        "cap": "https://w3id.org/eclipse-cap/v2.2.1-beta.1/#",
         "ex": "http://example.org/",
         "gx": "https://w3id.org/gaia-x/development#",
         "xsd": "http://www.w3.org/2001/XMLSchema#"
