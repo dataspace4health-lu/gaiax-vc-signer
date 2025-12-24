@@ -19,11 +19,12 @@ import {
 import { IconArrowDownDashed, IconArrowUpDashed, IconSparkles, IconX } from '@tabler/icons-react'
 
 import { useGlobalState } from '@/app/_context/GlobalStateProvider'
-import signedVPExemple from '@/utils/signed-VP-Exemple'
-import signedLevel2VPExemple from '@/utils/signed-Level2-VP-Exemple'
-import signedLevel3VPExemple from '@/utils/signed-Level3-VP-Exemple'
-import { decode } from '@/utils/services'
-import signedParticipantVPExemple from '@/utils/signed-Participant-VP-Exemple'
+
+import { decode, generateVerifiablePresentation, verifyVc } from '@/utils/services'
+import participanExemple from '@/utils/participantExemple.json'
+import loireCredentialsExampleForLevel1 from '@/utils/loireExampleLevel1.json'
+import loireCredentialsExampleForLevel2 from '@/utils/loireExampleLevel2.json'
+import loireCredentialsExampleForLevel3 from '@/utils/loireExampleLevel3.json'
 
 const DecoderComponent: FC = () => {
   const { globalState, updateGlobalState } = useGlobalState()
@@ -57,14 +58,25 @@ const DecoderComponent: FC = () => {
     setDecoderAreaValue(true)
   }
 
-  const handleSelectChange = (value: string | null) => {
+  const signVCExemple = async (vcJson: any): Promise<string> => {
+    try {
+      const result = await verifyVc(JSON.stringify(vcJson))
+      return generateVerifiablePresentation(JSON.stringify(result)) ?? ''
+    } catch (error) {
+      setError(typeof error === 'string' ? error : 'Something went wrong, please check and try again')
+      throw error
+    }
+  }
+
+  const handleSelectChange = async (value: string | null) => {
     setError(undefined)
     setDecoderAreaValue(false)
     switch (value) {
       case SIGNED_VP_FOR_LEVEL_1:
       case SIGNED_VP_FOR_STANDARD_COMPLIANCE:
         try {
-          setVPExempleValue(signedVPExemple)
+          const signedStandardComplianceVPExemple = await signVCExemple(loireCredentialsExampleForLevel1)
+          setVPExempleValue(signedStandardComplianceVPExemple)
         } catch (error) {
           setError(typeof error === 'string' ? error : 'Something went wrong, please check and try again')
           setVcArray([])
@@ -73,7 +85,9 @@ const DecoderComponent: FC = () => {
 
       case SIGNED_PARTICIPANT_VERIFIABLE_PRESENTATION:
         try {
-          setVPExempleValue(signedParticipantVPExemple)
+          signVCExemple(participanExemple)
+          const signedStandardComplianceVPExemple = await signVCExemple(loireCredentialsExampleForLevel1)
+          setVPExempleValue(signedStandardComplianceVPExemple)
         } catch (error) {
           setError(typeof error === 'string' ? error : 'Something went wrong, please check and try again')
           setVcArray([])
@@ -82,6 +96,7 @@ const DecoderComponent: FC = () => {
 
       case SIGNED_VP_FOR_LEVEL_2:
         try {
+          const signedLevel2VPExemple = await signVCExemple(loireCredentialsExampleForLevel2)
           setVPExempleValue(signedLevel2VPExemple)
         } catch (error) {
           setError(typeof error === 'string' ? error : 'Something went wrong, please check and try again')
@@ -91,6 +106,7 @@ const DecoderComponent: FC = () => {
 
       case SIGNED_VP_FOR_LEVEL_3:
         try {
+          const signedLevel3VPExemple = await signVCExemple(loireCredentialsExampleForLevel3)
           setVPExempleValue(signedLevel3VPExemple)
         } catch (error) {
           setError(typeof error === 'string' ? error : 'Something went wrong, please check and try again')
