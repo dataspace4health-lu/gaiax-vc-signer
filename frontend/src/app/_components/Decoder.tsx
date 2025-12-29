@@ -21,7 +21,7 @@ import { IconArrowDownDashed, IconArrowUpDashed, IconSparkles, IconX } from '@ta
 import { useGlobalState } from '@/app/_context/GlobalStateProvider'
 
 import { decode, generateVerifiablePresentation, verifyVc } from '@/utils/services'
-import participanExemple from '@/utils/participantExemple.json'
+import participanExample from '@/utils/participantExample.json'
 import loireCredentialsExampleForLevel1 from '@/utils/loireExampleLevel1.json'
 import loireCredentialsExampleForLevel2 from '@/utils/loireExampleLevel2.json'
 import loireCredentialsExampleForLevel3 from '@/utils/loireExampleLevel3.json'
@@ -30,7 +30,7 @@ const DecoderComponent: FC = () => {
   const { globalState, updateGlobalState } = useGlobalState()
 
   const [jwtValue, setJwtValue] = useState<string>('')
-  const [vpExempleValue, setVPExempleValue] = useState<string>('')
+  const [vpExampleValue, setVPExampleValue] = useState<string>('')
   const [decoderAreaValue, setDecoderAreaValue] = useState<boolean>(true)
   const [error, setError] = useState<string>()
   const [vcArray, setVcArray] = useState<JSON[]>([])
@@ -58,7 +58,7 @@ const DecoderComponent: FC = () => {
     setDecoderAreaValue(true)
   }
 
-  const signVCExemple = async (vcJson: any): Promise<string> => {
+  const signVCExample = async (vcJson: any): Promise<string> => {
     try {
       const result = await verifyVc(JSON.stringify(vcJson))
       return generateVerifiablePresentation(JSON.stringify(result)) ?? ''
@@ -75,8 +75,8 @@ const DecoderComponent: FC = () => {
       case SIGNED_VP_FOR_LEVEL_1:
       case SIGNED_VP_FOR_STANDARD_COMPLIANCE:
         try {
-          const signedStandardComplianceVPExemple = await signVCExemple(loireCredentialsExampleForLevel1)
-          setVPExempleValue(signedStandardComplianceVPExemple)
+          const signedStandardComplianceVPExample = await signVCExample(loireCredentialsExampleForLevel1)
+          setVPExampleValue(signedStandardComplianceVPExample)
         } catch (error) {
           setError(typeof error === 'string' ? error : 'Something went wrong, please check and try again')
           setVcArray([])
@@ -85,9 +85,8 @@ const DecoderComponent: FC = () => {
 
       case SIGNED_PARTICIPANT_VERIFIABLE_PRESENTATION:
         try {
-          signVCExemple(participanExemple)
-          const signedStandardComplianceVPExemple = await signVCExemple(loireCredentialsExampleForLevel1)
-          setVPExempleValue(signedStandardComplianceVPExemple)
+          const signedParticipantVPExample = await signVCExample(participanExample)
+          setVPExampleValue(signedParticipantVPExample)
         } catch (error) {
           setError(typeof error === 'string' ? error : 'Something went wrong, please check and try again')
           setVcArray([])
@@ -96,8 +95,8 @@ const DecoderComponent: FC = () => {
 
       case SIGNED_VP_FOR_LEVEL_2:
         try {
-          const signedLevel2VPExemple = await signVCExemple(loireCredentialsExampleForLevel2)
-          setVPExempleValue(signedLevel2VPExemple)
+          const signedLevel2VPExample = await signVCExample(loireCredentialsExampleForLevel2)
+          setVPExampleValue(signedLevel2VPExample)
         } catch (error) {
           setError(typeof error === 'string' ? error : 'Something went wrong, please check and try again')
           setVcArray([])
@@ -106,8 +105,8 @@ const DecoderComponent: FC = () => {
 
       case SIGNED_VP_FOR_LEVEL_3:
         try {
-          const signedLevel3VPExemple = await signVCExemple(loireCredentialsExampleForLevel3)
-          setVPExempleValue(signedLevel3VPExemple)
+          const signedLevel3VPExample = await signVCExample(loireCredentialsExampleForLevel3)
+          setVPExampleValue(signedLevel3VPExample)
         } catch (error) {
           setError(typeof error === 'string' ? error : 'Something went wrong, please check and try again')
           setVcArray([])
@@ -217,12 +216,12 @@ const DecoderComponent: FC = () => {
 
           {!decoderAreaValue && (
             <>
-              <Textarea rows={25} w="100%" value={vpExempleValue} readOnly />
+              <Textarea rows={25} w="100%" value={vpExampleValue} readOnly />
               <Group mt="lg" justify="right">
-                <Button onClick={() => navigator.clipboard.writeText(vpExempleValue)} variant="light">
+                <Button onClick={() => navigator.clipboard.writeText(vpExampleValue)} variant="light">
                   Copy to Clipboard
                 </Button>
-                <Button onClick={() => onDecode(vpExempleValue)} disabled={vpExempleValue === ''} variant="light">
+                <Button onClick={() => onDecode(vpExampleValue)} disabled={vpExampleValue === ''} variant="light">
                   Decode
                 </Button>
               </Group>

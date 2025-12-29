@@ -20,7 +20,7 @@ import { verifyVc } from '@/utils/services'
 import loireCredentialsExampleForLevel1 from '@/utils/loireExampleLevel1.json'
 import loireCredentialsExampleForLevel2 from '@/utils/loireExampleLevel2.json'
 import loireCredentialsExampleForLevel3 from '@/utils/loireExampleLevel3.json'
-import participanExemple from '@/utils/participantExemple.json'
+import participanExample from '@/utils/participantExample.json'
 
 interface FormDto {
   credentials: [{ id: string; data: string }]
@@ -77,7 +77,7 @@ const VcVerifierComponent: FC = () => {
   }, [handleFormReset, form])
   const onUseParticipantVPExample = useCallback(async () => {
     handleFormReset()
-    for (const credential of participanExemple) {
+    for (const credential of participanExample) {
       form.insertListItem('credentials', {
         id: Math.floor(Math.random() * 500).toString(),
         data: JSON.stringify(credential, null, 2)
@@ -108,7 +108,7 @@ const VcVerifierComponent: FC = () => {
   }, [handleFormReset, form])
 
   useEffect(() => {
-    if (window.location.hash === '#gaia-x-compliance-exemple') {
+    if (window.location.hash === '#gaia-x-compliance-Example') {
       onUseLoireExampleForLevel1()
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
