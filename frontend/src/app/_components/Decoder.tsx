@@ -1,6 +1,7 @@
 'use client'
 
 import React, { FC, useState, useEffect, useCallback } from 'react'
+import { useSearchParams } from 'next/navigation'
 import styles from './style/SignVcToEvc.module.css'
 
 import {
@@ -27,6 +28,7 @@ import loireCredentialsExampleForLevel2 from '@/utils/loireExampleLevel2.json'
 import loireCredentialsExampleForLevel3 from '@/utils/loireExampleLevel3.json'
 
 const DecoderComponent: FC = () => {
+  const searchParams = useSearchParams()
   const { globalState, updateGlobalState } = useGlobalState()
 
   const [jwtValue, setJwtValue] = useState<string>('')
@@ -36,6 +38,7 @@ const DecoderComponent: FC = () => {
   const [vcArray, setVcArray] = useState<JSON[]>([])
   const [showScrollButton, setShowScrollButton] = useState(false)
   const [isScrollToTop, setIsScrollToTop] = useState(false)
+  const [selectedExample, setSelectedExample] = useState<string | null>(null)
 
   const SIGNED_PARTICIPANT_VERIFIABLE_PRESENTATION = 'Signed Participant Verifiable Presentation Example'
   const SIGNED_VP_FOR_STANDARD_COMPLIANCE = 'Signed Standard Compliance Verifiable Presentation Example'
@@ -71,6 +74,7 @@ const DecoderComponent: FC = () => {
   const handleSelectChange = async (value: string | null) => {
     setError(undefined)
     setDecoderAreaValue(false)
+    setSelectedExample(value)
     switch (value) {
       case SIGNED_VP_FOR_LEVEL_1:
       case SIGNED_VP_FOR_STANDARD_COMPLIANCE:
@@ -154,6 +158,30 @@ const DecoderComponent: FC = () => {
   }
 
   useEffect(() => {
+    const exampleParam = searchParams.get('example')
+    if (exampleParam) {
+      const lowerExample = exampleParam.toLowerCase()
+      if (lowerExample === 'sc') {
+        setSelectedExample(SIGNED_VP_FOR_STANDARD_COMPLIANCE)
+        handleSelectChange(SIGNED_VP_FOR_STANDARD_COMPLIANCE)
+      } else if (lowerExample === 'l1') {
+        setSelectedExample(SIGNED_VP_FOR_LEVEL_1)
+        handleSelectChange(SIGNED_VP_FOR_LEVEL_1)
+      } else if (lowerExample === 'l2') {
+        setSelectedExample(SIGNED_VP_FOR_LEVEL_2)
+        handleSelectChange(SIGNED_VP_FOR_LEVEL_2)
+      } else if (lowerExample === 'l3') {
+        setSelectedExample(SIGNED_VP_FOR_LEVEL_3)
+        handleSelectChange(SIGNED_VP_FOR_LEVEL_3)
+      } else {
+        setSelectedExample(SIGNED_PARTICIPANT_VERIFIABLE_PRESENTATION)
+        handleSelectChange(SIGNED_PARTICIPANT_VERIFIABLE_PRESENTATION)
+      }
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [searchParams])
+
+  useEffect(() => {
     if (globalState.jwtToDecode) {
       setError(undefined)
       setVcArray([])
@@ -188,6 +216,7 @@ const DecoderComponent: FC = () => {
 
             <Select
               placeholder="Signed Verifiable Presentation Examples"
+              value={selectedExample}
               data={[
                 {
                   value: SIGNED_PARTICIPANT_VERIFIABLE_PRESENTATION,

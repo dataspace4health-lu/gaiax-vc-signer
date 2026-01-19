@@ -1,5 +1,5 @@
 import React, { FC, useState, useEffect, useCallback } from 'react'
-import { useRouter } from 'next/navigation'
+import { useRouter, useSearchParams } from 'next/navigation'
 
 import { IconSparkles, IconX, IconArrowDownDashed, IconArrowUpDashed } from '@tabler/icons-react'
 import { Box, Button, Grid, Group, CopyButton, Paper, Title, Notification, Select } from '@mantine/core'
@@ -28,6 +28,7 @@ interface FormDto {
 
 const VcVerifierComponent: FC = () => {
   const router = useRouter()
+  const searchParams = useSearchParams()
   const { updateGlobalState } = useGlobalState()
 
   const UNSIGNED_PARTICIPANT_VERIFIABLE_PRESENTATION = 'Unsigned Participant Verifiable Presentation Example'
@@ -41,6 +42,7 @@ const VcVerifierComponent: FC = () => {
   const [visibleCredentialsThreshold, setVisibleCredentialsThreshold] = useState(baseVisibleCredentialsThreshold)
   const [showScrollButton, setShowScrollButton] = useState(false)
   const [isScrollToTop, setIsScrollToTop] = useState(false)
+  const [selectedExample, setSelectedExample] = useState<string | null>(null)
 
   const [importVcJwtOpened, { open: openImportVcJwt, close: closeImportVcJwt }] = useDisclosure(false)
   const [importVcArrayOpened, { open: openImportVcArray, close: closeImportVcArray }] = useDisclosure(false)
@@ -108,11 +110,32 @@ const VcVerifierComponent: FC = () => {
   }, [handleFormReset, form])
 
   useEffect(() => {
-    if (window.location.hash === '#gaia-x-compliance-Example') {
+    const exampleParam = searchParams.get('example')
+    if (exampleParam) {
+      const lowerExample = exampleParam.toLowerCase()
+      if (lowerExample === 'sc') {
+        setSelectedExample(UNSIGNED_VP_FOR_STANDARD_COMPLIANCE)
+        onUseLoireExampleForLevel1()
+      } 
+      else if (lowerExample === 'l1') {
+        setSelectedExample(UNSIGNED_VP_FOR_LEVEL_1)
+        onUseLoireExampleForLevel1()
+      }
+      else if (lowerExample === 'l2') {
+        setSelectedExample(UNSIGNED_VP_FOR_LEVEL_2)
+        onUseLoireExampleForLevel2()
+      } else if (lowerExample === 'l3') {
+        setSelectedExample(UNSIGNED_VP_FOR_LEVEL_3)
+        onUseLoireExampleForLevel3()
+      } else {
+        setSelectedExample(UNSIGNED_PARTICIPANT_VERIFIABLE_PRESENTATION)
+        onUseParticipantVPExample()
+      }
+    } else if (window.location.hash === '#gaia-x-compliance-Example') {
       onUseLoireExampleForLevel1()
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [])
+  }, [searchParams])
 
   const onSubmitForm = async (values: FormDto) => {
     setError(undefined)
@@ -173,6 +196,7 @@ const VcVerifierComponent: FC = () => {
 
   const handleSelectChange = async (value: string | null) => {
     setError(undefined)
+    setSelectedExample(value)
 
     switch (value) {
       case UNSIGNED_VP_FOR_LEVEL_1:
@@ -251,6 +275,7 @@ const VcVerifierComponent: FC = () => {
 
                 <Select
                   placeholder="Unsigned Verifiable Presentation Examples"
+                  value={selectedExample}
                   data={[
                     { value: UNSIGNED_PARTICIPANT_VERIFIABLE_PRESENTATION, label: UNSIGNED_PARTICIPANT_VERIFIABLE_PRESENTATION },
                     { value: UNSIGNED_VP_FOR_STANDARD_COMPLIANCE, label: UNSIGNED_VP_FOR_STANDARD_COMPLIANCE },
