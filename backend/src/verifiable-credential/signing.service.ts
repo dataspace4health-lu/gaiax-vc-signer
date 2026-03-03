@@ -5,12 +5,70 @@ import { DateTime } from 'luxon'
 import { ConfigService } from '@nestjs/config'
 import VerifiableCredential from '../model/verifiable-credential'
 import VerifiablePresentation from '../model/verifiable-presentation'
+import EdcVerifiableCredentialContainer, { detectVcFormat } from '../model/edc-verifiable-credential-container'
 import { VcJwt } from '../model/vc-jwt'
 import { VpJwt } from '../model/vp-jwt'
 
 @Injectable()
 export class SigningService {
   constructor(private readonly configService: ConfigService) {}
+
+  /**
+   * Sign a VC and wrap it in an EDC VerifiableCredentialContainer.
+   */
+  async signToEdcContainer(
+    document: VerifiableCredential,
+    index: number,
+    neverExpires: boolean,
+    validUntil: DateTime | null,
+    overrides?: {
+      participantContextId?: string
+      holderId?: string
+      state?: number
+    }
+  ): Promise<EdcVerifiableCredentialContainer> {
+    const rawVc: VcJwt = await this.signDocument(document, neverExpires, validUntil)
+    const format = detectVcFormat(document['@context'])
+
+    const issuerId = document.issuer || `did:web:${this.configService.get('DOMAIN', 'domain.com')}`
+    const holderId =
+      overrides?.holderId ||
+      document.credentialSubject?.id ||
+      document.credentialSubject?.['@id'] ||
+      issuerId
+    const participantContextId = overrides?.participantContextId || issuerId
+    const state = overrides?.state ?? 500
+
+    // Build the credential object (the decoded payload for the container)
+    const credential: any = {}
+    if (document.type || document['@type']) {
+      credential.type = document.type || document['@type']
+    }
+    credential.issuer = document.issuer
+    if (document.issuanceDate) {
+      credential.issuanceDate = document.issuanceDate
+    }
+    if (document.validFrom) {
+      credential.validFrom = document.validFrom
+    }
+    credential.credentialSubject = document.credentialSubject
+
+    return {
+      id: (index + 1).toString(),
+      participantContextId,
+      timestamp: Date.now(),
+      issuerId,
+      holderId,
+      state,
+      issuancePolicy: null,
+      reissuancePolicy: null,
+      verifiableCredentialContainer: {
+        rawVc,
+        format,
+        credential
+      }
+    }
+  }
 
   async signDocument(
     document: VerifiableCredential | VerifiablePresentation,

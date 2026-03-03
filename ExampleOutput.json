@@ -1,0 +1,30 @@
+{
+    "id": "1",
+    "participantContextId": "did:web:edc-federator.dataspace4health.local",
+    "timestamp": 1700659822500,
+    "issuerId": "did:web:edc-federator.dataspace4health.local",
+    "holderId": "did:web:edc-federator.dataspace4health.local",
+    "state": 500,
+    "issuancePolicy": null,
+    "reissuancePolicy": null,
+    "verifiableCredentialContainer": {
+        "rawVc": "eyJhbGciOiJFZERTQSIsImtpZCI6ImRpZDp3ZWI6ZWRjLWZlZGVyYXRvci5kYXRhc3BhY2U0aGVhbHRoLmxvY2FsI2tleSIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJkaWQ6d2ViOmVkYy1mZWRlcmF0b3IuZGF0YXNwYWNlNGhlYWx0aC5sb2NhbCIsInN1YiI6ImRpZDp3ZWI6ZWRjLWZlZGVyYXRvci5kYXRhc3BhY2U0aGVhbHRoLmxvY2FsIiwidmMiOnsiQGNvbnRleHQiOlsiaHR0cHM6Ly93d3cudzMub3JnLzIwMTgvY3JlZGVudGlhbHMvdjEiLCJodHRwczovL3czaWQub3JnL3NlY3VyaXR5L3N1aXRlcy9qd3MtMjAyMC92MSIsImh0dHBzOi8vd3d3LnczLm9yZy9ucy9kaWQvdjEiLHsibXZkLWNyZWRlbnRpYWxzIjoiaHR0cHM6Ly93M2lkLm9yZy9tdmQvY3JlZGVudGlhbHMvIiwibWVtYmVyc2hpcCI6ImNyZWRlbnRpYWxzOm1lbWJlcnNoaXAiLCJtZW1iZXJzaGlwVHlwZSI6ImNyZWRlbnRpYWxzOm1lbWJlcnNoaXBUeXBlIiwid2Vic2l0ZSI6ImNyZWRlbnRpYWxzOndlYnNpdGUiLCJjb250YWN0IjoiY3JlZGVudGlhbHM6Y29udGFjdCIsInNpbmNlIjoiY3JlZGVudGlhbHM6c2luY2UifV0sImlkIjoiaHR0cDovL29yZy55b3VyZGF0YXNwYWNlLmNvbS9jcmVkZW50aWFscy9mZWQtbWVtIiwidHlwZSI6WyJNZW1iZXJzaGlwQ3JlZGVudGlhbCJdLCJpc3N1ZXIiOiJkaWQ6d2ViOmVkYy1mZWRlcmF0b3IuZGF0YXNwYWNlNGhlYWx0aC5sb2NhbCIsImlzc3VhbmNlRGF0ZSI6IjIwMjMtMDgtMThUMDA6MDA6MDBaIiwiY3JlZGVudGlhbFN1YmplY3QiOnsiaWQiOiJkaWQ6d2ViOmVkYy1mZWRlcmF0b3IuZGF0YXNwYWNlNGhlYWx0aC5sb2NhbCIsIm1lbWJlcnNoaXAiOnsibWVtYmVyc2hpcFR5cGUiOiJGdWxsTWVtYmVyIiwid2Vic2l0ZSI6Ind3dy53aGF0ZXZlci5jb20iLCJjb250YWN0IjoibWl4Lm1heEB3aGF0ZXZlci5jb20iLCJzaW5jZSI6IjIwMjMtMDEtMDFUMDA6MDA6MDBaIiwidGVzdEtleSI6InJhd1ZjIn19fX0.7-H6lI0x7WsSFXVsDju2khcwkVh2KCuNC-wvMgyEAeJmyqfV4bv2GaW1EJYd1XrCZIfy_8sCmyfNf8nPWh3GBQ",
+        "format": "VC1_0_JWT",
+        "credential": {
+            "type": [
+                "MembershipCredential"
+            ],
+            "issuer": "did:web:edc-federator.dataspace4health.local",
+            "issuanceDate": "2023-08-18T00:00:00Z",
+            "credentialSubject": {
+                "id": "did:web:edc-federator.dataspace4health.local",
+                "membership": {
+                    "membershipType": "FullMember",
+                    "website": "www.whatever.com",
+                    "contact": "mix.max@whatever.com",
+                    "since": "2023-01-01T00:00:00Z"
+                }
+            }
+        }
+    }
+}

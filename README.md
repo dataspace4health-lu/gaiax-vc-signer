@@ -9,6 +9,35 @@ This project contains two main components:
 - a backend which takes care of DID and signing related work
 - a frontend giving a warm welcome to end-users
 
+### Features
+
+The playground offers five main tabs:
+
+1. **VC & VP Generator** — Edit Verifiable Credentials, sign them, and generate a Verifiable Presentation JWT.
+2. **Sign into EVC** — Sign Verifiable Credentials into Enveloped Verifiable Credentials.
+3. **VP Signer** — Take Enveloped VCs and wrap them into a signed Verifiable Presentation JWT.
+4. **VP JWT Decoder** — Paste a VP-JWT to decode and inspect individual Verifiable Credentials.
+5. **EDC Container** — Sign Verifiable Credentials and wrap each into an EDC (Eclipse Dataspace Components) `VerifiableCredentialContainer` object. The output includes the raw VC-JWT, auto-detected format (`VC1_0_JWT` or `VC2_0_JWT`), decoded credential payload, and metadata fields (participant context ID, holder ID, state). Metadata is auto-populated with sensible defaults but can be overridden via the Advanced Metadata section.
+
+### API Endpoints
+
+| Method | Path | Description |
+|--------|------|-------------|
+| `GET` | `/.well-known/did.json` | Returns the DID document |
+| `GET` | `/.well-known/x509Certificate.pem` | Returns the X.509 certificate |
+| `POST` | `/verifiable-credentials` | Signs VCs and returns a VP-JWT |
+| `POST` | `/verifiable-credentials/enveloped-vc-array` | Signs VCs into Enveloped VCs |
+| `POST` | `/verifiable-credentials/enveloped-vc-array-to-vp` | Wraps Enveloped VCs into a VP-JWT |
+| `POST` | `/verifiable-credentials/edc-container` | Signs VCs into EDC VerifiableCredentialContainers |
+| `POST` | `/verifiable-presentation/decode` | Decodes a VP-JWT into individual VCs |
+
+The `/verifiable-credentials/edc-container` endpoint accepts the following optional query parameters:
+- `neverExpires` — If `true`, omits the `validUntil` property
+- `validUntil` — ISO date to override the default expiration
+- `participantContextId` — Override the participant context ID (defaults to issuer DID)
+- `holderId` — Override the holder ID (defaults to `credentialSubject.id` or issuer DID)
+- `state` — Override the EDC credential state code (defaults to `500`)
+
 ## Run Locally
 
 Before running anything, please build a basic backend `./backend/.env` file by running:

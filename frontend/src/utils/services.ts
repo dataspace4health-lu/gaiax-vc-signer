@@ -1,4 +1,5 @@
 import { BACKEND_ENDPOINT } from '@/utils/data'
+import EdcVerifiableCredentialContainer from '@/types/edc-verifiable-credential-container'
 
 /**
  * build Verifiable Credential JWT
@@ -76,6 +77,31 @@ export const generateVerifiablePresentation = async (body: string): Promise<stri
 
   if (response.status === 201) {
     return await response.text()
+  }
+
+  throw 'Something went wrong, please check your credentials and try again'
+}
+
+/**
+ * Build EDC Verifiable Credential Containers
+ * @param params query string params
+ * @param body JSON string of VerifiableCredential[]
+ * @returns array of EdcVerifiableCredentialContainer
+ */
+export const buildEdcContainer = async (
+  params: string,
+  body: string
+): Promise<EdcVerifiableCredentialContainer[]> => {
+  const response = await fetch(`${BACKEND_ENDPOINT}/verifiable-credentials/edc-container?${params}`, {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json'
+    },
+    body
+  })
+
+  if (response.status === 201) {
+    return await response.json()
   }
 
   throw 'Something went wrong, please check your credentials and try again'

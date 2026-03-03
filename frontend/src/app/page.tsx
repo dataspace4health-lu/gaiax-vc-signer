@@ -3,11 +3,12 @@
 import React, { FC, JSX } from 'react'
 import { useSearchParams } from 'next/navigation'
 import { Tabs } from '@mantine/core'
-import { IconCode, IconFilePencil, IconChecklist, IconFileCertificate } from '@tabler/icons-react'
+import { IconCode, IconFilePencil, IconChecklist, IconFileCertificate, IconDatabase } from '@tabler/icons-react'
 import VcVpGeneratorComponent from '@/app/_components/VcVpGenerator'
 import SignVcToEvcComponent from '@/app/_components/SignVcToEvc'
 import DecoderComponent from '@/app/_components/Decoder'
 import VpSignerComponent from '@/app/_components/VpSigner'
+import EdcContainerGeneratorComponent from '@/app/_components/EdcContainerGenerator'
 import { TabIds } from '@/utils/data'
 
 const navigation: { [key in TabIds]: { title: string; icon: JSX.Element } } = {
@@ -26,6 +27,10 @@ const navigation: { [key in TabIds]: { title: string; icon: JSX.Element } } = {
   [TabIds.DECODER]: {
     title: 'VP JWT Decoder',
     icon: <IconCode size={16} />
+  },
+  [TabIds.EDC_CONTAINER]: {
+    title: 'EDC Container',
+    icon: <IconDatabase size={16} />
   }
 }
 
@@ -65,6 +70,10 @@ const HomePage: FC = () => {
 
       <Tabs.Panel value={TabIds.DECODER}>
         <DecoderComponent />
+      </Tabs.Panel>
+
+      <Tabs.Panel value={TabIds.EDC_CONTAINER}>
+        <EdcContainerGeneratorComponent />
       </Tabs.Panel>
     </Tabs>
   )

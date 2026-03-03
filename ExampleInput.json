@@ -1,0 +1,103 @@
+[
+  {
+    "@context": [
+      "https://www.w3.org/ns/credentials/v2",
+      "https://w3id.org/gaia-x/development#",
+      {
+        "gx": "did:web:edc-federator.dataspace4health.local/"
+      }
+    ],
+    "@id": "did:web:edc-federator.dataspace4health.local#myResource",
+    "type": [
+      "VerifiableCredential",
+      "https://w3id.org/gaia-x/development#LegalPerson"
+    ],
+    "issuer": "did:web:edc-federator.dataspace4health.local",
+    "validFrom": "2026-02-24T13:25:10.022921Z",
+    "credentialSubject": {
+      "@id": "did:web:edc-federator.dataspace4health.local#myResource#cs",
+      "gx:registrationNumber": {
+        "@context": "https://www.w3.org/ns/credentials/v2",
+        "@id": "data:application/vc+jwt,404 page not found",
+        "type": "EnvelopedVerifiableCredential"
+      },
+      "gx:headquartersAddress": {
+        "@id": "did:web:edc-federator.dataspace4health.local/#Address_2"
+      },
+      "gx:legalAddress": {
+        "@id": "did:web:edc-federator.dataspace4health.local/#Address_3"
+      },
+      "dspUrl": "http://url.com",
+      "did": "did:web:edc-federator.dataspace4health.local",
+      "protocol": "protocol"
+    }
+  },
+  {
+    "@context": [
+      "https://www.w3.org/ns/credentials/v2",
+      "https://w3id.org/gaia-x/development#",
+      {
+        "gx": "did:web:edc-federator.dataspace4health.local/"
+      }
+    ],
+    "@id": "did:web:edc-federator.dataspace4health.local/#credentialIssuer",
+    "type": [
+      "VerifiableCredential",
+      "https://w3id.org/gaia-x/development#Issuer"
+    ],
+    "issuer": "did:web:edc-federator.dataspace4health.local",
+    "validFrom": "2026-02-24T13:25:10.023513Z",
+    "credentialSubject": {
+      "@id": "did:web:edc-federator.dataspace4health.local/#credentialIssuer#cs",
+      "gx:gaiaxTermsAndConditions": "4bd7554097444c960292b4726c2efa1373485e8a5565d94d41195214c5e0ceb3"
+    }
+  },
+  {
+    "@context": [
+      "https://www.w3.org/ns/credentials/v2",
+      "https://w3id.org/gaia-x/development#",
+      {
+        "gx": "did:web:edc-federator.dataspace4health.local/"
+      }
+    ],
+    "@id": "did:web:edc-federator.dataspace4health.local/#Address_2",
+    "type": [
+      "VerifiableCredential",
+      "gx:Address"
+    ],
+    "issuer": "did:web:edc-federator.dataspace4health.local",
+    "validFrom": "2026-02-24T13:25:10.023519Z",
+    "credentialSubject": {
+      "@id": "did:web:edc-federator.dataspace4health.local/#Address_2#cs",
+      "gx:countryCode": "LU",
+      "http://www.w3.org/2006/vcard/ns#region": {
+        "@value": "BE10",
+        "@type": "xsd:string"
+      }
+    }
+  },
+  {
+    "@context": [
+      "https://www.w3.org/ns/credentials/v2",
+      "https://w3id.org/gaia-x/development#",
+      {
+        "gx": "did:web:edc-federator.dataspace4health.local/"
+      }
+    ],
+    "@id": "did:web:edc-federator.dataspace4health.local/#Address_3",
+    "type": [
+      "VerifiableCredential",
+      "gx:Address"
+    ],
+    "issuer": "did:web:edc-federator.dataspace4health.local",
+    "validFrom": "2026-02-24T13:25:10.023523Z",
+    "credentialSubject": {
+      "@id": "did:web:edc-federator.dataspace4health.local/#Address_3#cs",
+      "gx:countryCode": "LU",
+      "http://www.w3.org/2006/vcard/ns#region": {
+        "@value": "BE10",
+        "@type": "xsd:string"
+      }
+    }
+  }
+]

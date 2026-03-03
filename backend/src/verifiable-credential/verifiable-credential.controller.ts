@@ -5,6 +5,7 @@ import { VpJwt } from '../model/vp-jwt'
 import { VcJwt } from '../model/vc-jwt'
 import VerifiablePresentation from '../model/verifiable-presentation'
 import EnvelopedVerifiableCredential from '../model/enveloped-verifiable-credential'
+import EdcVerifiableCredentialContainer from '../model/edc-verifiable-credential-container'
 import { DateTime } from 'luxon'
 
 @Controller('verifiable-credentials')
@@ -95,5 +96,36 @@ export class VerifiableCredentialController {
     }
 
     return await this.signingService.signDocument(verifiablePresentation, neverExpires, validUntil)
+  }
+
+  @Post('edc-container')
+  async buildEdcContainers(
+    @Body() documents: VerifiableCredential[],
+    @Query('neverExpires') neverExpiresString?: string,
+    @Query('validUntil') validUntilString?: string,
+    @Query('participantContextId') participantContextId?: string,
+    @Query('holderId') holderId?: string,
+    @Query('state') stateString?: string
+  ): Promise<EdcVerifiableCredentialContainer[]> {
+    const neverExpires: boolean = neverExpiresString == 'true' || neverExpiresString == '1'
+
+    const validUntil: DateTime = validUntilString ? DateTime.fromISO(validUntilString) : null
+    if (validUntil?.invalidReason) {
+      throw new BadRequestException(validUntil.invalidReason, validUntil.invalidExplanation)
+    }
+
+    const state = stateString ? parseInt(stateString, 10) : undefined
+    const overrides = {
+      ...(participantContextId && { participantContextId }),
+      ...(holderId && { holderId }),
+      ...(state !== undefined && !isNaN(state) && { state })
+    }
+
+    return await Promise.all(
+      documents.map(
+        async (document: VerifiableCredential, index: number): Promise<EdcVerifiableCredentialContainer> =>
+          await this.signingService.signToEdcContainer(document, index, neverExpires, validUntil, overrides)
+      )
+    )
   }
 }

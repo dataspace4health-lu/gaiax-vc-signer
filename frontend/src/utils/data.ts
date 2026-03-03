@@ -6,7 +6,8 @@ export enum TabIds {
   VC_VP_GENERATOR = 'vc-vp-generator',
   VC_TO_EVC = 'sign-vc-to-evc',
   VP_SIGNER = 'vp-signer',
-  DECODER = 'decoder'
+  DECODER = 'decoder',
+  EDC_CONTAINER = 'edc-container'
 }
 
 export const defaultCredential: string = JSON.stringify(
