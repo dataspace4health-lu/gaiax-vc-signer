@@ -1,5 +1,6 @@
 import { exportPKCS8, exportSPKI, generateKeyPair } from 'jose'
-import { writeFileSync } from 'fs'
+import { writeFileSync, readFileSync } from 'fs'
+import { execSync } from 'child_process'
 
 const generate = async () => {
   console.log('Generating key pair...')
@@ -13,7 +14,26 @@ const generate = async () => {
   writeFileSync('public-key.pem', publicKeyPem)
 
   console.log('👉 Private key: ./private-key.pem')
-  console.log('👉 Public key: ./private-key.pem')
+  console.log('👉 Public key: ./public-key.pem')
+
+  // Automatically generate the X.509 certificate
+  console.log('\nGenerating X.509 certificate...')
+  try {
+    execSync(
+      'openssl req -new -x509 -key private-key.pem -out certificate.pem -days 365 -subj "/C=US/ST=State/L=City/O=Organization/CN=my-domain.com"',
+      { stdio: 'inherit' }
+    )
+    console.log('👉 Certificate: ./certificate.pem')
+  } catch (error) {
+    console.error('❌ Error generating certificate:', error)
+    console.log('\nℹ️ Please run manually:')
+    console.log('\n\topenssl req -new -x509 -key private-key.pem -out certificate.pem\n')
+    console.log("Then paste the content of certificate.pem as the value of .env's CERTIFICATE variable")
+    return
+  }
+
+  // Read the generated certificate
+  const certificatePem = readFileSync('certificate.pem', 'utf8')
 
   writeFileSync(
     '.env',
@@ -21,17 +41,14 @@ const generate = async () => {
 PRIVATE_KEY="${privateKeyPem.trim()}"
 PRIVATE_KEY_ALGORITHM="ES256"
 PUBLIC_KEY="${publicKeyPem.trim()}"
-CERTIFICATE=""
+CERTIFICATE="${certificatePem.trim()}"
 JWKS_KEY_NAME="X509-JWK2020"
 EXPIRATION_DAYS="90"
 `
   )
 
-  console.log('👉 Default environment file: ./env')
-
-  console.log('\nℹ️ Please run')
-  console.log('\n\topenssl req -new -x509 -key private-key.pem -out certificate.pem\n')
-  console.log("Then paste the content of certificate.pem as the value of .env's CERTIFICATE variable")
+  console.log('👉 Environment file: ./.env')
+  console.log('\n✅ Setup complete! Certificate automatically generated and added to .env')
 }
 
 generate().then()
