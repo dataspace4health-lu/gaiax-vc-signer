@@ -1,6 +1,6 @@
 import { Injectable } from '@nestjs/common'
 
-import { CompactSign, importPKCS8, KeyLike } from 'jose'
+import { CompactSign, importPKCS8, importJWK, KeyLike } from 'jose'
 import { DateTime } from 'luxon'
 import { ConfigService } from '@nestjs/config'
 import VerifiableCredential from '../model/verifiable-credential'
@@ -76,10 +76,16 @@ export class SigningService {
     validUntil: DateTime | null
   ): Promise<VcJwt | VpJwt> {
     const didWeb: string = `did:web:${this.configService.get('DOMAIN', 'domain.com')}`
-    const privateKey: KeyLike = await importPKCS8(
-      this.configService.get('PRIVATE_KEY'),
-      this.configService.get('PRIVATE_KEY_ALGORITHM', 'ES256')
-    )
+    const privateKeyRaw: string = this.configService.get('PRIVATE_KEY')
+    const algorithm: string = this.configService.get('PRIVATE_KEY_ALGORITHM', 'ES256')
+
+    // Auto-detect key format: JWK (JSON) or PEM (PKCS#8)
+    let privateKey: KeyLike
+    if (privateKeyRaw.trim().startsWith('{')) {
+      privateKey = (await importJWK(JSON.parse(privateKeyRaw), algorithm)) as KeyLike
+    } else {
+      privateKey = await importPKCS8(privateKeyRaw, algorithm)
+    }
 
     document.issuer = didWeb
     document.validFrom = DateTime.now().toISO()

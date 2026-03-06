@@ -1,6 +1,7 @@
 certificate.pem
 private-key.pem
 public-key.pem
+.env
 
 generate-env.ts
 node_modules
