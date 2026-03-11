@@ -5,7 +5,7 @@ import { DateTime } from 'luxon'
 import { ConfigService } from '@nestjs/config'
 import VerifiableCredential from '../model/verifiable-credential'
 import VerifiablePresentation from '../model/verifiable-presentation'
-import EdcVerifiableCredentialContainer, { detectVcFormat } from '../model/edc-verifiable-credential-container'
+import EdcVerifiableCredentialContainer, { detectVcFormat, normalizeJsonLdToJson } from '../model/edc-verifiable-credential-container'
 import { VcJwt } from '../model/vc-jwt'
 import { VpJwt } from '../model/vp-jwt'
 
@@ -53,6 +53,9 @@ export class SigningService {
     }
     credential.credentialSubject = document.credentialSubject
 
+    // Normalize JSON-LD fields to plain JSON (@id -> id, @type -> type, remove @context)
+    const normalizedCredential = normalizeJsonLdToJson(credential)
+
     return {
       id: (index + 1).toString(),
       participantContextId,
@@ -65,7 +68,7 @@ export class SigningService {
       verifiableCredentialContainer: {
         rawVc,
         format,
-        credential
+        credential: normalizedCredential
       }
     }
   }

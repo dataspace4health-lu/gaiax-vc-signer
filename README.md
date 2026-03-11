@@ -17,7 +17,7 @@ The playground offers five main tabs:
 2. **Sign into EVC** — Sign Verifiable Credentials into Enveloped Verifiable Credentials.
 3. **VP Signer** — Take Enveloped VCs and wrap them into a signed Verifiable Presentation JWT.
 4. **VP JWT Decoder** — Paste a VP-JWT to decode and inspect individual Verifiable Credentials.
-5. **EDC Container** — Sign Verifiable Credentials and wrap each into an EDC (Eclipse Dataspace Components) `VerifiableCredentialContainer` object. The output includes the raw VC-JWT, auto-detected format (`VC1_0_JWT` or `VC2_0_JWT`), decoded credential payload, and metadata fields (participant context ID, holder ID, state). Metadata is auto-populated with sensible defaults but can be overridden via the Advanced Metadata section.
+5. **EDC Container** — Sign Verifiable Credentials and wrap each into an EDC (Eclipse Dataspace Components) `VerifiableCredentialContainer` object. The output includes the raw VC-JWT, format (always `VC1_0_JWT`), decoded credential payload with JSON-LD fields normalized to plain JSON (`@id` → `id`, `@type` → `type`, `@context` removed), and metadata fields (participant context ID, holder ID, state). Metadata is auto-populated with sensible defaults but can be overridden via the Advanced Metadata section.
 
 ### API Endpoints
 
