@@ -1,4 +1,4 @@
-import { Injectable } from '@nestjs/common'
+import { Injectable, Logger, OnModuleInit } from '@nestjs/common'
 
 import { CompactSign, importPKCS8, importJWK, KeyLike } from 'jose'
 import { DateTime } from 'luxon'
@@ -10,8 +10,53 @@ import { VcJwt } from '../model/vc-jwt'
 import { VpJwt } from '../model/vp-jwt'
 
 @Injectable()
-export class SigningService {
+export class SigningService implements OnModuleInit {
+  private readonly logger = new Logger(SigningService.name)
+  private resolvedKid: string | null = null
+
   constructor(private readonly configService: ConfigService) {}
+
+  async onModuleInit(): Promise<void> {
+    const didWeb = this.configService.get('DID_WEB')
+    if (!didWeb) return
+
+    try {
+      const kid = await this.resolveKidFromDid(didWeb)
+      if (kid) {
+        this.resolvedKid = kid
+        this.logger.log(`Resolved kid from DID document: ${kid}`)
+      }
+    } catch (error) {
+      this.logger.warn(`Failed to resolve kid from DID document, falling back to JWKS_KEY_NAME: ${error.message}`)
+    }
+  }
+
+  /**
+   * Resolve the DID document for a did:web identifier and return the first verificationMethod id.
+   */
+  private async resolveKidFromDid(didWeb: string): Promise<string | null> {
+    // Convert did:web to URL: did:web:example.com:path:to -> https://example.com/path/to/did.json
+    const parts = didWeb.replace('did:web:', '').split(':')
+    const domain = decodeURIComponent(parts[0])
+    const path = parts.slice(1).map(decodeURIComponent).join('/')
+    const url = path
+      ? `https://${domain}/${path}/did.json`
+      : `https://${domain}/.well-known/did.json`
+
+    this.logger.log(`Fetching DID document from ${url}`)
+    const response = await fetch(url)
+    if (!response.ok) {
+      throw new Error(`HTTP ${response.status} fetching ${url}`)
+    }
+
+    const didDocument = await response.json()
+    const verificationMethods = didDocument.verificationMethod
+    if (!Array.isArray(verificationMethods) || verificationMethods.length === 0) {
+      throw new Error('No verificationMethod found in DID document')
+    }
+
+    return verificationMethods[0].id
+  }
 
   /**
    * Sign a VC and wrap it in an EDC VerifiableCredentialContainer.
@@ -30,7 +75,7 @@ export class SigningService {
     const rawVc: VcJwt = await this.signDocument(document, neverExpires, validUntil)
     const format = detectVcFormat(document['@context'])
 
-    const issuerId = document.issuer || `did:web:${this.configService.get('DOMAIN', 'domain.com')}`
+    const issuerId = document.issuer || this.configService.get('DID_WEB') || `did:web:${this.configService.get('DOMAIN', 'domain.com')}`
     const holderId =
       overrides?.holderId ||
       document.credentialSubject?.id ||
@@ -78,7 +123,7 @@ export class SigningService {
     neverExpires: boolean,
     validUntil: DateTime | null
   ): Promise<VcJwt | VpJwt> {
-    const didWeb: string = `did:web:${this.configService.get('DOMAIN', 'domain.com')}`
+    const didWeb: string = this.configService.get('DID_WEB') || `did:web:${this.configService.get('DOMAIN', 'domain.com')}`
     const privateKeyRaw: string = this.configService.get('PRIVATE_KEY')
     const algorithm: string = this.configService.get('PRIVATE_KEY_ALGORITHM', 'ES256')
 
@@ -103,13 +148,15 @@ export class SigningService {
         .toISO()
     }
 
+    const kid = this.resolvedKid || `${didWeb}#${this.configService.get('JWKS_KEY_NAME', 'X509-JWK2020')}`
+
     return await new CompactSign(new TextEncoder().encode(JSON.stringify(document)))
       .setProtectedHeader({
         alg: `${this.configService.get('PRIVATE_KEY_ALGORITHM', 'ES256')}`,
         typ: 'credentialSubject' in document ? 'vc+jwt' : 'vp+jwt',
         cty: 'credentialSubject' in document ? 'vc' : 'vp',
         iss: didWeb,
-        kid: `${didWeb}#${this.configService.get('JWKS_KEY_NAME', 'X509-JWK2020')}`
+        kid
       })
       .sign(privateKey)
   }

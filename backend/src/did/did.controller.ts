@@ -35,7 +35,7 @@ export class DidController {
 
     const algorithm = this.configService.get('PRIVATE_KEY_ALGORITHM', 'ES256')
     const domain = this.configService.get('DOMAIN', 'domain.com')
-    const didWeb = `did:web:${domain}`
+    const didWeb = this.configService.get('DID_WEB') || `did:web:${domain}`
     const keyName = this.configService.get('JWKS_KEY_NAME', 'JWK2020')
 
     try {
