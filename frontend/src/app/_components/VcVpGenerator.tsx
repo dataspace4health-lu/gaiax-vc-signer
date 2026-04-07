@@ -3,7 +3,7 @@ import { useRouter } from 'next/navigation'
 
 import { Box, Button, CopyButton, Grid, Group, Notification, Paper, Title } from '@mantine/core'
 import { useForm } from '@mantine/form'
-import { IconArrowDownDashed, IconArrowUpDashed, IconSparkles, IconX } from '@tabler/icons-react'
+import { IconArrowDownDashed, IconArrowUpDashed, IconShieldCheck, IconSparkles, IconX } from '@tabler/icons-react'
 import { useDisclosure } from '@mantine/hooks'
 import styles from './style/SignVcToEvc.module.css'
 
@@ -18,9 +18,11 @@ import ValiditySettingsComponent, { Validity } from '@/app/_components/ValidityS
 import EditableCredentialsListComponent, {
   baseVisibleCredentialsThreshold
 } from '@/app/_components/EditableCredentialsList'
+import ComplianceResultDisplay from '@/app/_components/ComplianceResult'
 
 import { defaultCredential, validityUnits, TabIds } from '@/utils/data'
 import { buildVcJwt } from '@/utils/services'
+import { checkStandardCompliance, ComplianceResult } from '@/utils/complianceApi'
 
 interface FormDto {
   neverExpires?: boolean
@@ -39,6 +41,11 @@ const VcGeneratorComponent: FC = () => {
   const [visibleCredentialsThreshold, setVisibleCredentialsThreshold] = useState(baseVisibleCredentialsThreshold)
   const [showScrollButton, setShowScrollButton] = useState(false)
   const [isScrollToTop, setIsScrollToTop] = useState(false)
+
+  // Compliance check state
+  const [complianceResult, setComplianceResult] = useState<ComplianceResult | null>(null)
+  const [complianceLoading, setComplianceLoading] = useState(false)
+  const [complianceError, setComplianceError] = useState<string>()
 
   const [importVcJwtOpened, { open: openImportVcJwt, close: closeImportVcJwt }] = useDisclosure(false)
   const [importVcArrayOpened, { open: openImportVcArray, close: closeImportVcArray }] = useDisclosure(false)
@@ -63,6 +70,27 @@ const VcGeneratorComponent: FC = () => {
     setVisibleCredentialsThreshold(baseVisibleCredentialsThreshold)
     setVcJwt(undefined)
     setError(undefined)
+    // Reset compliance state
+    setComplianceResult(null)
+    setComplianceLoading(false)
+    setComplianceError(undefined)
+  }
+
+  const handleCheckCompliance = async () => {
+    if (!vcJwt) return
+
+    setComplianceLoading(true)
+    setComplianceError(undefined)
+    setComplianceResult(null)
+
+    try {
+      const result = await checkStandardCompliance(vcJwt)
+      setComplianceResult(result)
+    } catch (err) {
+      setComplianceError(typeof err === 'string' ? err : 'Failed to check compliance')
+    } finally {
+      setComplianceLoading(false)
+    }
   }
 
   const getValidityParam = (values: FormDto): string => {
@@ -226,7 +254,22 @@ const VcGeneratorComponent: FC = () => {
                   <Button variant="light" onClick={handleCopyTo}>
                     Use in Decoder
                   </Button>
+
+                  <Button
+                    variant="light"
+                    onClick={handleCheckCompliance}
+                    loading={complianceLoading}
+                    leftSection={<IconShieldCheck size={18} />}
+                  >
+                    Check Compliance
+                  </Button>
                 </Group>
+
+                <ComplianceResultDisplay
+                  result={complianceResult}
+                  isLoading={complianceLoading}
+                  error={complianceError}
+                />
 
                 <JWT value={vcJwt} />
               </Box>

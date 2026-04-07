@@ -4,6 +4,7 @@ import { ConfigModule } from '@nestjs/config'
 import { VerifiableCredentialModule } from './verifiable-credential/verifiable-credential.module'
 import { VerifiablePresentationModule } from './verifiable-presentation/verifiable-presentation.module'
 import { HealthModule } from './health/health.module'
+import { ComplianceModule } from './compliance/compliance.module'
 
 @Module({
   imports: [
@@ -11,7 +12,8 @@ import { HealthModule } from './health/health.module'
     DidModule,
     HealthModule,
     VerifiableCredentialModule,
-    VerifiablePresentationModule
+    VerifiablePresentationModule,
+    ComplianceModule
   ]
 })
 export class AppModule {}

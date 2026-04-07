@@ -17,11 +17,13 @@ import {
   Textarea,
   Title
 } from '@mantine/core'
-import { IconArrowDownDashed, IconArrowUpDashed, IconSparkles, IconX } from '@tabler/icons-react'
+import { IconArrowDownDashed, IconArrowUpDashed, IconShieldCheck, IconSparkles, IconX } from '@tabler/icons-react'
 
 import { useGlobalState } from '@/app/_context/GlobalStateProvider'
+import ComplianceResultDisplay from '@/app/_components/ComplianceResult'
 
 import { decode, generateVerifiablePresentation, verifyVc } from '@/utils/services'
+import { checkStandardCompliance, ComplianceResult } from '@/utils/complianceApi'
 import participanExample from '@/utils/participantExample.json'
 import loireCredentialsExampleForLevel1 from '@/utils/loireExampleLevel1.json'
 import loireCredentialsExampleForLevel2 from '@/utils/loireExampleLevel2.json'
@@ -40,6 +42,11 @@ const DecoderComponent: FC = () => {
   const [isScrollToTop, setIsScrollToTop] = useState(false)
   const [selectedExample, setSelectedExample] = useState<string | null>(null)
 
+  // Compliance check state
+  const [complianceResult, setComplianceResult] = useState<ComplianceResult | null>(null)
+  const [complianceLoading, setComplianceLoading] = useState(false)
+  const [complianceError, setComplianceError] = useState<string>()
+
   const SIGNED_PARTICIPANT_VERIFIABLE_PRESENTATION = 'Signed Participant Verifiable Presentation Example'
   const SIGNED_VP_FOR_STANDARD_COMPLIANCE = 'Signed Standard Compliance Verifiable Presentation Example'
   const SIGNED_VP_FOR_LEVEL_1 = 'Signed Level 1 Verifiable Presentation Example'
@@ -47,12 +54,32 @@ const DecoderComponent: FC = () => {
   const SIGNED_VP_FOR_LEVEL_3 = 'Signed Level 3 Verifiable Presentation Example'
   const onDecode = async (value: string) => {
     setError(undefined)
+    // Reset compliance state when decoding a new VP
+    setComplianceResult(null)
+    setComplianceError(undefined)
     try {
       const result = await decode(value)
       setVcArray(result)
     } catch (error) {
       setError(typeof error === 'string' ? error : 'Something went wrong, please check and try again')
       setVcArray([])
+    }
+  }
+
+  const handleCheckCompliance = async (vpJwt: string) => {
+    if (!vpJwt) return
+
+    setComplianceLoading(true)
+    setComplianceError(undefined)
+    setComplianceResult(null)
+
+    try {
+      const result = await checkStandardCompliance(vpJwt)
+      setComplianceResult(result)
+    } catch (err) {
+      setComplianceError(typeof err === 'string' ? err : 'Failed to check compliance')
+    } finally {
+      setComplianceLoading(false)
     }
   }
 
@@ -236,6 +263,15 @@ const DecoderComponent: FC = () => {
             <>
               <Textarea rows={25} w="100%" value={jwtValue} onChange={(ev) => setJwtValue(ev.target.value)} />
               <Group mt="lg" justify="right">
+                <Button
+                  onClick={() => handleCheckCompliance(jwtValue)}
+                  disabled={jwtValue === ''}
+                  variant="light"
+                  loading={complianceLoading}
+                  leftSection={<IconShieldCheck size={18} />}
+                >
+                  Check Compliance
+                </Button>
                 <Button onClick={() => onDecode(jwtValue)} disabled={jwtValue === ''} variant="light">
                   Decode
                 </Button>
@@ -249,6 +285,15 @@ const DecoderComponent: FC = () => {
               <Group mt="lg" justify="right">
                 <Button onClick={() => navigator.clipboard.writeText(vpExampleValue)} variant="light">
                   Copy to Clipboard
+                </Button>
+                <Button
+                  onClick={() => handleCheckCompliance(vpExampleValue)}
+                  disabled={vpExampleValue === ''}
+                  variant="light"
+                  loading={complianceLoading}
+                  leftSection={<IconShieldCheck size={18} />}
+                >
+                  Check Compliance
                 </Button>
                 <Button onClick={() => onDecode(vpExampleValue)} disabled={vpExampleValue === ''} variant="light">
                   Decode
@@ -270,6 +315,12 @@ const DecoderComponent: FC = () => {
               {error}
             </Notification>
           )}
+
+          <ComplianceResultDisplay
+            result={complianceResult}
+            isLoading={complianceLoading}
+            error={complianceError}
+          />
 
           {vcArray.length > 0 && (
             <>

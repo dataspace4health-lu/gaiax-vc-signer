@@ -13,10 +13,10 @@ This project contains two main components:
 
 The playground offers five main tabs:
 
-1. **VC & VP Generator** — Edit Verifiable Credentials, sign them, and generate a Verifiable Presentation JWT.
+1. **VC & VP Generator** — Edit Verifiable Credentials, sign them, and generate a Verifiable Presentation JWT. Includes a "Check Compliance" button to verify Gaia-X compliance.
 2. **Sign into EVC** — Sign Verifiable Credentials into Enveloped Verifiable Credentials.
 3. **VP Signer** — Take Enveloped VCs and wrap them into a signed Verifiable Presentation JWT.
-4. **VP JWT Decoder** — Paste a VP-JWT to decode and inspect individual Verifiable Credentials.
+4. **VP JWT Decoder** — Paste a VP-JWT to decode and inspect individual Verifiable Credentials. Also supports Gaia-X compliance checking.
 5. **EDC Container** — Sign Verifiable Credentials and wrap each into an EDC (Eclipse Dataspace Components) `VerifiableCredentialContainer` object. The output includes the raw VC-JWT, format (always `VC1_0_JWT`), decoded credential payload with JSON-LD fields normalized to plain JSON (`@id` → `id`, `@type` → `type`, `@context` removed), and metadata fields (participant context ID, holder ID, state). Metadata is auto-populated with sensible defaults but can be overridden via the Advanced Metadata section.
 
 ### API Endpoints
@@ -30,6 +30,7 @@ The playground offers five main tabs:
 | `POST` | `/verifiable-credentials/enveloped-vc-array-to-vp` | Wraps Enveloped VCs into a VP-JWT |
 | `POST` | `/verifiable-credentials/edc-container` | Signs VCs into EDC VerifiableCredentialContainers |
 | `POST` | `/verifiable-presentation/decode` | Decodes a VP-JWT into individual VCs |
+| `POST` | `/compliance/standard-compliance` | Checks Gaia-X standard compliance for a VP-JWT |
 
 The `/verifiable-credentials/edc-container` endpoint accepts the following optional query parameters:
 - `neverExpires` — If `true`, omits the `validUntil` property
@@ -37,6 +38,36 @@ The `/verifiable-credentials/edc-container` endpoint accepts the following optio
 - `participantContextId` — Override the participant context ID (defaults to issuer DID)
 - `holderId` — Override the holder ID (defaults to `credentialSubject.id` or issuer DID)
 - `state` — Override the EDC credential state code (defaults to `500`)
+
+#### Gaia-X Compliance Check
+
+The `/compliance/standard-compliance` endpoint allows you to check if a signed Verifiable Presentation is compliant with Gaia-X standard compliance rules. It forwards the VP-JWT to the Gaia-X Compliance API and returns the result.
+
+**Request:**
+```bash
+curl -X POST http://localhost:4000/compliance/standard-compliance \
+  -H "Content-Type: text/plain" \
+  -d "eyJhbGciOiJFUzI1NiIsInR5cCI6InZwK2p3dCIsImN0eSI6InZwIiwiaXNzIjoiZGlkOndlYjouLi4ifQ..."
+```
+
+**Optional Query Parameter:**
+- `vcid` — Custom ID for the resulting compliance credential
+
+**Response (Success):**
+```json
+{
+  "compliant": true,
+  "credential": "eyJhbGciOiJFUzI1NiIsInR5cCI6InZjK2p3dCJ9..."
+}
+```
+
+**Response (Failure):**
+```json
+{
+  "compliant": false,
+  "errors": ["Error message from compliance API"],
+  "rawResponse": "..."
+}
 
 ## Run Locally
 
@@ -116,6 +147,7 @@ Each main component has environment variables that allow you to customize your p
 | PUBLIC_KEY            | *Random generated value see [Run Locally](#run-locally)* | Public key derived from the signing private key referenced by the *PRIVATE_KEY* environment variable, this is also used in the DID document |
 | CERTIFICATE           | *Random generated value see [Run Locally](#run-locally)* | Certificate used in the `x5u` attribute of the DID document to give more information about the owner of the DID                             |
 | JWKS_KEY_NAME         | X509-JWK2020                                             | ID of the assertionMethod in the DID Document. Also referred in the signed VCs and VPs                                                      |
+| COMPLIANCE_API_URL    | https://compliance.lab.gaia-x.eu/main                    | Base URL of the Gaia-X Compliance API used for compliance checks                                                                            |
 
 
 ## Deploying

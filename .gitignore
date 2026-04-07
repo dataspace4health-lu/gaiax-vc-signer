@@ -1,3 +1,4 @@
 .idea
 .gitlab-ci-local
+.github
 ./k8s
