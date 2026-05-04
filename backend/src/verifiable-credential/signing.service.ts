@@ -78,10 +78,11 @@ export class SigningService implements OnModuleInit {
     const issuerId = document.issuer || this.configService.get('DID_WEB') || `did:web:${this.configService.get('DOMAIN', 'domain.com')}`
     const holderId =
       overrides?.holderId ||
+      document.credentialSubject?.participantDid ||
       document.credentialSubject?.id ||
       document.credentialSubject?.['@id'] ||
       issuerId
-    const participantContextId = overrides?.participantContextId || issuerId
+    const participantContextId = overrides?.participantContextId || holderId
     const state = overrides?.state ?? 500
 
     // Build the credential object (the decoded payload for the container)
@@ -135,26 +136,68 @@ export class SigningService implements OnModuleInit {
       privateKey = await importPKCS8(privateKeyRaw, algorithm)
     }
 
-    document.issuer = didWeb
-    document.validFrom = DateTime.now().toISO()
-
-    if (neverExpires) {
-      delete document.validUntil
-    } else if (validUntil) {
-      document.validUntil = validUntil.toISO()
-    } else {
-      document.validUntil = DateTime.now()
-        .plus({ days: this.configService.get<number>('EXPIRATION_DAYS', 90) })
-        .toISO()
-    }
-
     const kid = this.resolvedKid || `${didWeb}#${this.configService.get('JWKS_KEY_NAME', 'X509-JWK2020')}`
 
-    return await new CompactSign(new TextEncoder().encode(JSON.stringify(document)))
+    const isVc = 'credentialSubject' in document
+
+    let payload: any
+
+    if (isVc) {
+      // Build the W3C VC-JWT payload: JWT claims at top level, VC content nested under "vc"
+      document.issuer = didWeb
+
+      // Compute expiration without mutating the document
+      let expirationIso: string | undefined
+      if (!neverExpires) {
+        if (validUntil) {
+          expirationIso = validUntil.toISO()
+        } else {
+          expirationIso = DateTime.now()
+            .plus({ days: this.configService.get<number>('EXPIRATION_DAYS', 90) })
+            .toISO()
+        }
+      }
+
+      // VC content: original document without top-level validUntil (belongs only at JWT level)
+      const vcContent: any = { ...document }
+      delete vcContent.validUntil
+
+      // Derive subject DID from credentialSubject
+      const cs = (document as VerifiableCredential).credentialSubject
+      const subjectDid: string =
+        cs?.participantDid ?? cs?.['@id'] ?? cs?.id ?? didWeb
+
+      payload = {
+        iss: didWeb,
+        sub: subjectDid,
+        vc: vcContent,
+        issuer: didWeb,
+        validFrom: DateTime.now().toISO(),
+        ...(expirationIso ? { validUntil: expirationIso } : {})
+      }
+    } else {
+      // VP path: mutate document and sign directly (existing behavior)
+      document.issuer = didWeb
+      document.validFrom = DateTime.now().toISO()
+
+      if (neverExpires) {
+        delete document.validUntil
+      } else if (validUntil) {
+        document.validUntil = validUntil.toISO()
+      } else {
+        document.validUntil = DateTime.now()
+          .plus({ days: this.configService.get<number>('EXPIRATION_DAYS', 90) })
+          .toISO()
+      }
+
+      payload = document
+    }
+
+    return await new CompactSign(new TextEncoder().encode(JSON.stringify(payload)))
       .setProtectedHeader({
         alg: `${this.configService.get('PRIVATE_KEY_ALGORITHM', 'ES256')}`,
-        typ: 'credentialSubject' in document ? 'vc+jwt' : 'vp+jwt',
-        cty: 'credentialSubject' in document ? 'vc' : 'vp',
+        typ: isVc ? 'vc+jwt' : 'vp+jwt',
+        cty: isVc ? 'vc' : 'vp',
         iss: didWeb,
         kid
       })

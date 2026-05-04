@@ -199,7 +199,7 @@ const EdcContainerGeneratorComponent: FC = () => {
                   <Accordion.Panel>
                     <TextInput
                       label="Participant Context ID"
-                      description="Defaults to the VC issuer DID if left empty"
+                      description="Defaults to the VC holder DID if left empty"
                       placeholder="did:web:example.com"
                       key={form.key('participantContextId')}
                       {...form.getInputProps('participantContextId')}
@@ -207,7 +207,7 @@ const EdcContainerGeneratorComponent: FC = () => {
                     />
                     <TextInput
                       label="Holder ID"
-                      description="Defaults to credentialSubject.id or issuer DID if left empty"
+                      description="Defaults to credentialSubject.id or holder DID if left empty"
                       placeholder="did:web:example.com"
                       key={form.key('holderId')}
                       {...form.getInputProps('holderId')}
